@@ -35,9 +35,20 @@ export const Navbar = () => {
       e.preventDefault();
       setIsMobileActive(false);
       document.body.style.overflow = "";
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       const target = document.querySelector(hash);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, {
+            offset: -80,
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+          });
+        } else {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
       }
     } else {
       setIsMobileActive(false);

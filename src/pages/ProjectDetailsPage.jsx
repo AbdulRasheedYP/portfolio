@@ -232,10 +232,10 @@ export const ProjectDetailsPage = () => {
               {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
               <span className="details-theme-label">{theme === "light" ? "Dark" : "Light"}</span>
             </button>
-            <Link to="/#projects" className="btn btn-outline details-nav-btn">
+            <Link to="/" state={{ scrollTo: "projects" }} className="btn btn-outline details-nav-btn">
               <i className="fas fa-arrow-left"></i> <span>Projects</span>
             </Link>
-            <Link to="/#contact" className="btn btn-filled details-nav-btn">
+            <Link to="/" state={{ scrollTo: "contact" }} className="btn btn-filled details-nav-btn">
               <span>Contact</span>
             </Link>
           </div>
@@ -246,7 +246,7 @@ export const ProjectDetailsPage = () => {
       <main className="details-wrapper">
         <div className="container">
           {/* Back Nav Link */}
-          <Link to="/#projects" className="back-nav">
+          <Link to="/" state={{ scrollTo: "projects" }} className="back-nav">
             <i className="fas fa-arrow-left"></i> Back to Projects
           </Link>
 
@@ -266,7 +266,7 @@ export const ProjectDetailsPage = () => {
               <p style={{ color: "#64748b", marginBottom: "20px" }}>
                 The requested project details could not be loaded or may have been removed.
               </p>
-              <Link to="/#projects" className="btn btn-filled">
+              <Link to="/" className="btn btn-filled">
                 Return to Portfolio
               </Link>
             </div>

@@ -12,9 +12,11 @@ import { ProjectsSection } from "../components/home/ProjectsSection";
 import { GallerySection } from "../components/home/GallerySection";
 import { ContactSection } from "../components/home/ContactSection";
 import { useLenis } from "../hooks/useLenis";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export const HomePage = () => {
   useLenis();
+  useScrollReveal();
 
   return (
     <>

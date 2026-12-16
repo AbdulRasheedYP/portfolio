@@ -13,6 +13,13 @@ export const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, {
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

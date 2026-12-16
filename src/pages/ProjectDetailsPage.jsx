@@ -5,8 +5,11 @@ import { usePortfolio } from "../context/PortfolioContext";
 import { useTheme } from "../context/ThemeContext";
 import { getProjectById } from "../firebase/services";
 import { formatBgUrl } from "../constants/fallbackData";
+import { ScrollProgress } from "../components/common/ScrollProgress";
+import { useLenis } from "../hooks/useLenis";
 
 export const ProjectDetailsPage = () => {
+  useLenis();
   const { id } = useParams();
   const { projects } = usePortfolio();
   const { theme, toggleTheme } = useTheme();
@@ -205,6 +208,7 @@ export const ProjectDetailsPage = () => {
 
   return (
     <div className="details-page-body">
+      <ScrollProgress />
       {/* Navigation Header */}
       <nav className="navbar navbar-details">
         <div className="container nav-container">

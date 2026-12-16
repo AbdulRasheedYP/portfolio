@@ -3,12 +3,20 @@ import Lenis from "lenis";
 
 export const useLenis = () => {
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.8,
       infinite: false
     });
+
+    window.__lenis = lenis;
 
     let rafId;
     function raf(time) {
@@ -17,7 +25,6 @@ export const useLenis = () => {
     }
     rafId = requestAnimationFrame(raf);
 
-    // Smooth scroll on anchor link clicks
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;
@@ -26,7 +33,11 @@ export const useLenis = () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        lenis.scrollTo(targetElement, { offset: -80 });
+        lenis.scrollTo(targetElement, {
+          offset: -80,
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
       }
     };
 
@@ -35,6 +46,9 @@ export const useLenis = () => {
     return () => {
       cancelAnimationFrame(rafId);
       document.removeEventListener("click", handleAnchorClick);
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
       lenis.destroy();
     };
   }, []);

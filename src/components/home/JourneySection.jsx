@@ -55,7 +55,33 @@ export const JourneySection = () => {
       </div>
 
       <div className="git-log-list">
-        {/* Active Tech Milestone (newest first like git log) */}
+        {/* Academic Foundation (2022 - 2025) */}
+        <article className="git-commit">
+          <span className="git-node" aria-hidden="true" />
+          <div className="git-commit-head">
+            <div className="git-commit-meta">
+              <span className="git-hash">{shortHash(academic.title || "academic")}</span>
+              {academic.badge && <span className="git-ref-pill">{academic.badge}</span>}
+            </div>
+            <span className="git-period">{academic.period}</span>
+          </div>
+
+          <h3>{academic.title}</h3>
+          {academic.subtitle && <p className="git-sub">{academic.subtitle}</p>}
+          {academic.description && <p className="git-desc">{academic.description}</p>}
+
+          {Array.isArray(academic.skills) && academic.skills.length > 0 && (
+            <div className="tag-row">
+              {academic.skills.map((skill, sIdx) => (
+                <span key={sIdx} className="sq-tag">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          )}
+        </article>
+
+        {/* Active Tech Milestone (2025 - Present) */}
         <article className="git-commit git-commit-active">
           <span className="git-node" aria-hidden="true" />
           <div className="git-commit-head">
@@ -107,32 +133,6 @@ export const JourneySection = () => {
                     )}
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </article>
-
-        {/* Academic Milestone */}
-        <article className="git-commit">
-          <span className="git-node" aria-hidden="true" />
-          <div className="git-commit-head">
-            <div className="git-commit-meta">
-              <span className="git-hash">{shortHash(academic.title || "academic")}</span>
-              {academic.badge && <span className="git-ref-pill">{academic.badge}</span>}
-            </div>
-            <span className="git-period">{academic.period}</span>
-          </div>
-
-          <h3>{academic.title}</h3>
-          {academic.subtitle && <p className="git-sub">{academic.subtitle}</p>}
-          {academic.description && <p className="git-desc">{academic.description}</p>}
-
-          {Array.isArray(academic.skills) && academic.skills.length > 0 && (
-            <div className="tag-row">
-              {academic.skills.map((skill, sIdx) => (
-                <span key={sIdx} className="sq-tag">
-                  {skill}
-                </span>
               ))}
             </div>
           )}

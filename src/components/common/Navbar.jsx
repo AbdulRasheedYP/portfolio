@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { Moon, Sun } from "lucide-react";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
+import { useTheme } from "../../context/ThemeContext";
 
 export const Navbar = () => {
   const [isMobileActive, setIsMobileActive] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === "/";
+  const { theme, toggleTheme } = useTheme();
 
   const activeSection = useScrollSpy(
     ["home", "about", "journey", "skills", "services", "projects", "contact"],
@@ -15,7 +18,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 60);
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -42,11 +45,27 @@ export const Navbar = () => {
     }
   };
 
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "journey", label: "Journey" },
+    { id: "skills", label: "Skills" },
+    { id: "services", label: "Services" },
+    { id: "projects", label: "Projects" }
+  ];
+
   return (
     <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${isMobileActive ? "menu-active" : ""}`}>
       <div className="container">
         <a href="#home" onClick={(e) => handleLinkClick(e, "#home")} className="logo">
-          <span className="logo-text">Abdul <strong>Rasheed</strong></span>
+          <span className="sq-trio" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span className="logo-text">
+            Abdul <strong>Rasheed</strong>
+          </span>
         </a>
 
         <div
@@ -75,59 +94,28 @@ export const Navbar = () => {
         </div>
 
         <ul className={`nav-menu ${isMobileActive ? "active" : ""}`}>
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                onClick={(e) => handleLinkClick(e, `#${item.id}`)}
+                className={`nav-link ${isHomePage && activeSection === item.id ? "active" : ""}`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
           <li>
-            <a
-              href="#home"
-              onClick={(e) => handleLinkClick(e, "#home")}
-              className={`nav-link ${isHomePage && activeSection === "home" ? "active" : ""}`}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle-btn"
+              aria-label={`Switch to ${theme === "light" ? "Obsidian Frost dark" : "Minimal White light"} mode`}
+              title={`Switch to ${theme === "light" ? "Dark (Obsidian Frost)" : "Light (Minimal White)"}`}
             >
-              Home
-            </a>
-          </li>
-          <li>
-            <a
-              href="#about"
-              onClick={(e) => handleLinkClick(e, "#about")}
-              className={`nav-link ${isHomePage && activeSection === "about" ? "active" : ""}`}
-            >
-              About
-            </a>
-          </li>
-          <li>
-            <a
-              href="#journey"
-              onClick={(e) => handleLinkClick(e, "#journey")}
-              className={`nav-link ${isHomePage && activeSection === "journey" ? "active" : ""}`}
-            >
-              Journey
-            </a>
-          </li>
-          <li>
-            <a
-              href="#skills"
-              onClick={(e) => handleLinkClick(e, "#skills")}
-              className={`nav-link ${isHomePage && activeSection === "skills" ? "active" : ""}`}
-            >
-              Skills
-            </a>
-          </li>
-          <li>
-            <a
-              href="#services"
-              onClick={(e) => handleLinkClick(e, "#services")}
-              className={`nav-link ${isHomePage && activeSection === "services" ? "active" : ""}`}
-            >
-              Services
-            </a>
-          </li>
-          <li>
-            <a
-              href="#projects"
-              onClick={(e) => handleLinkClick(e, "#projects")}
-              className={`nav-link ${isHomePage && activeSection === "projects" ? "active" : ""}`}
-            >
-              Projects
-            </a>
+              {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              <span>{theme === "light" ? "Dark" : "Light"}</span>
+            </button>
           </li>
           <li>
             <a

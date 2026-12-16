@@ -5,18 +5,21 @@ import App from "./App";
 import "./index.css";
 import { AuthProvider } from "./context/AuthContext";
 import { PortfolioProvider } from "./context/PortfolioContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <PortfolioProvider>
-          <ToastProvider>
-            <App />
-          </ToastProvider>
-        </PortfolioProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <PortfolioProvider>
+            <ToastProvider>
+              <App />
+            </ToastProvider>
+          </PortfolioProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

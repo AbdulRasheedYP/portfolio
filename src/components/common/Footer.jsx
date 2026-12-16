@@ -1,30 +1,66 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { THEMES } from "../../constants/theme";
+import { useTheme } from "../../context/ThemeContext";
 
 export const Footer = () => {
   const { socials } = usePortfolio();
+  const { theme } = useTheme();
   const currentYear = new Date().getFullYear();
+  const [, s1, s2, s3, s4] = (THEMES[theme] || THEMES.light).squares;
+  const barColors = [
+    s1, s1, s1, s1, s1, s1,
+    s2, s2, s2, s2, s2, s2,
+    s3, s3, s3, s3, s3, s3,
+    s4, s4, s4, s4, s4, s4
+  ];
 
   return (
-    <footer>
+    <footer className="public-footer-wrap">
       <div className="container">
-        <div className="footer-content">
-          <div className="footer-logo">
-            <span className="logo-text">Abdul <strong>Rasheed</strong></span>
+        <div className="footer-card">
+          <div className="footer-push-top">
+            <div className="footer-push-cmd">
+              <span className="sq-badge" aria-hidden="true" />
+              <span>$ git push origin main</span>
+            </div>
+            <div className="footer-push-done">
+              <span
+                className="sq-badge"
+                style={{ width: "9px", height: "9px", background: "var(--sq-4)" }}
+                aria-hidden="true"
+              />
+              <span>Everything up-to-date</span>
+            </div>
           </div>
-          <p>&copy; {currentYear} Abdul Rasheed YP. All rights reserved.</p>
-          <div className="footer-socials" id="footer-social-links">
-            {socials.map((s, idx) => (
-              <a
-                key={s.id || idx}
-                href={s.url || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={s.name}
-              >
-                <i className={s.icon || "fas fa-link"}></i>
-              </a>
+
+          <div className="footer-sq-bar" aria-hidden="true">
+            {barColors.map((color, idx) => (
+              <span
+                key={idx}
+                style={{
+                  background: color,
+                  animationDelay: `${(idx * 0.08).toFixed(2)}s`
+                }}
+              />
             ))}
+          </div>
+
+          <div className="footer-bottom-row">
+            <p>&copy; {currentYear} Abdul Rasheed YP. All rights reserved.</p>
+            <div className="footer-socials" id="footer-social-links">
+              {socials.map((s, idx) => (
+                <a
+                  key={s.id || idx}
+                  href={s.url || "#"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.name}
+                >
+                  <i className={s.icon || "fas fa-link"}></i>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

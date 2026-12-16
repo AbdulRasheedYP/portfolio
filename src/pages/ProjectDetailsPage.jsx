@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { Moon, Sun } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
+import { useTheme } from "../context/ThemeContext";
 import { getProjectById } from "../firebase/services";
 import { formatBgUrl } from "../constants/fallbackData";
 
 export const ProjectDetailsPage = () => {
   const { id } = useParams();
   const { projects } = usePortfolio();
+  const { theme, toggleTheme } = useTheme();
 
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -158,16 +161,16 @@ export const ProjectDetailsPage = () => {
                   gap: "8px",
                   fontSize: "0.86rem",
                   lineHeight: "1.6",
-                  background: "rgba(255,255,255,0.02)",
+                  background: "var(--bg-tile)",
                   padding: "7px 11px",
                   borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.04)"
+                  border: "1px solid var(--border)"
                 }}
               >
                 {prefix ? (
                   <span
                     style={{
-                      color: "#ef4444",
+                      color: "var(--sq-3)",
                       fontWeight: 700,
                       fontFamily: "monospace",
                       fontSize: "0.84rem",
@@ -179,12 +182,12 @@ export const ProjectDetailsPage = () => {
                 ) : (
                   <i
                     className="fas fa-chevron-right"
-                    style={{ color: "var(--primary)", fontSize: "0.65rem", marginTop: "6px", flexShrink: 0 }}
+                    style={{ color: "var(--sq-4)", fontSize: "0.65rem", marginTop: "6px", flexShrink: 0 }}
                   ></i>
                 )}
                 <div>
-                  <strong style={{ color: "#ffffff", fontWeight: 600 }}>{itemTitle}</strong>
-                  {itemDesc && <span style={{ color: "#94a3b8" }}> — {itemDesc}</span>}
+                  <strong style={{ color: "var(--text)", fontWeight: 600 }}>{itemTitle}</strong>
+                  {itemDesc && <span style={{ color: "var(--secondary)" }}> — {itemDesc}</span>}
                 </div>
               </div>
             );
@@ -194,7 +197,7 @@ export const ProjectDetailsPage = () => {
     }
 
     return (
-      <p style={{ margin: 0, color: "#cbd5e1", lineHeight: 1.7, whiteSpace: "pre-line" }}>
+      <p style={{ margin: 0, color: "var(--secondary)", lineHeight: 1.7, whiteSpace: "pre-line" }}>
         {text}
       </p>
     );
@@ -205,24 +208,30 @@ export const ProjectDetailsPage = () => {
       {/* Navigation Header */}
       <nav className="navbar navbar-details">
         <div className="container nav-container">
-          <Link to="/" className="nav-logo">
+          <Link to="/" className="logo">
+            <span className="sq-trio" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
             <span className="logo-text">
-              Abdul <span className="highlight">Rasheed</span>
+              Abdul <strong>Rasheed</strong>
             </span>
           </Link>
           <div className="nav-actions">
-            <Link
-              to="/#projects"
-              className="btn btn-outline"
-              style={{ borderRadius: "20px", fontSize: "0.82rem", padding: "6px 16px" }}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle-btn"
+              aria-label="Toggle theme"
             >
+              {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              <span>{theme === "light" ? "Dark" : "Light"}</span>
+            </button>
+            <Link to="/#projects" className="btn btn-outline">
               <i className="fas fa-arrow-left"></i> All Projects
             </Link>
-            <Link
-              to="/#contact"
-              className="btn btn-filled"
-              style={{ borderRadius: "20px", fontSize: "0.82rem", padding: "6px 16px" }}
-            >
+            <Link to="/#contact" className="btn btn-filled">
               Contact Me
             </Link>
           </div>
@@ -382,10 +391,10 @@ export const ProjectDetailsPage = () => {
       </main>
 
       {/* Footer */}
-      <footer className="footer" style={{ background: "#040711", borderTop: "1px solid rgba(255,255,255,0.05)", padding: "24px 0" }}>
-        <div className="container footer-container" style={{ textAlign: "center" }}>
-          <p style={{ color: "#64748b", fontSize: "0.85rem", margin: 0 }}>
-            &copy; 2026 Abdul Rasheed YP. All rights reserved.
+      <footer style={{ background: "var(--bg-card)", borderTop: "1px solid var(--border)", padding: "22px 0" }}>
+        <div className="container" style={{ textAlign: "center" }}>
+          <p style={{ color: "var(--secondary)", fontSize: "0.82rem", margin: 0 }}>
+            &copy; {new Date().getFullYear()} Abdul Rasheed YP. All rights reserved.
           </p>
         </div>
       </footer>

@@ -1,11 +1,30 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { formatBgStyle } from "../../constants/fallbackData";
+import { FALLBACK_SERVICES } from "../../constants/fallbackData";
+
+const LEGACY_GENERIC_TITLES = new Set([
+  "business management systems",
+  "portfolio & brand websites",
+  "e-commerce platforms",
+  "full-stack web development",
+  "custom web apps & rest apis",
+  "devops & server deployment"
+]);
+
+const PREFERRED_ORDER = ["srv-backend", "srv-ai", "srv-database", "srv-cloud"];
 
 export const ServicesSection = () => {
-  const { services, settings } = usePortfolio();
+  const { services } = usePortfolio();
 
-  const servicesStyle = formatBgStyle(settings.bgServices);
+  const filtered = (Array.isArray(services) ? services : [])
+    .filter((s) => !LEGACY_GENERIC_TITLES.has(String(s.title || "").trim().toLowerCase()))
+    .sort((a, b) => {
+      const ia = PREFERRED_ORDER.indexOf(a.id);
+      const ib = PREFERRED_ORDER.indexOf(b.id);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
+  const displayServices = (filtered.length >= 4 ? filtered : FALLBACK_SERVICES).slice(0, 4);
 
   const formatIcon = (icon) => {
     if (!icon) return "fas fa-code";
@@ -25,24 +44,33 @@ export const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="section bg-light" style={servicesStyle}>
-      <div className="container">
-        <div className="section-title">
-          <span className="section-tag">What I offer</span>
-          <h2>Services</h2>
-          <p>What I can do for you</p>
+    <section id="services" className="section-card">
+      <div className="card-topbar">
+        <div className="card-topbar-left">
+          <span className="sq-badge" aria-hidden="true" />
+          <span className="card-title-label">Services</span>
+          <span className="card-cmd">What I build &amp; deploy</span>
         </div>
-        <div className="services-grid">
-          {services.map((service) => (
-            <div key={service.id} className="service-card">
+        <span className="card-meta-pill">{displayServices.length} areas</span>
+      </div>
+
+      <div className="services-grid">
+        {displayServices.map((service) => (
+          <div key={service.id} className="service-card">
+            <div className="service-card-head">
               <div className="service-icon">
                 <i className={formatIcon(service.icon)}></i>
               </div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+              <span className="sq-trio" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
             </div>
-          ))}
-        </div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

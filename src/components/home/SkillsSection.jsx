@@ -1,11 +1,21 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { formatBgStyle } from "../../constants/fallbackData";
+import { useTheme } from "../../context/ThemeContext";
+
+const ACCENT_DOTS = ["var(--sq-1)", "var(--sq-2)", "var(--sq-3)", "var(--sq-4)"];
 
 export const SkillsSection = () => {
-  const { skills, settings } = usePortfolio();
+  const { skills } = usePortfolio();
+  const { theme } = useTheme();
 
-  const skillsStyle = formatBgStyle(settings.bgSkills);
+  const resolveIconColor = (color) => {
+    if (!color) return "var(--sq-4)";
+    const lower = color.trim().toLowerCase();
+    if (theme === "light" && (lower === "#ffffff" || lower === "#fff")) {
+      return "#111827";
+    }
+    return color;
+  };
 
   const formatIconClass = (icon) => {
     if (!icon) return "fas fa-code";
@@ -55,24 +65,31 @@ export const SkillsSection = () => {
   };
 
   return (
-    <section id="skills" className="section skills" style={skillsStyle}>
-      <div className="container">
-        <div className="section-title">
-          <span className="section-tag">What I know</span>
-          <h2>My Skills</h2>
-          <p>Technical proficiency and tools</p>
+    <section id="skills" className="section-card">
+      <div className="card-topbar">
+        <div className="card-topbar-left">
+          <span className="sq-badge" aria-hidden="true" />
+          <span className="card-title-label">Tech Stack</span>
+          <span className="card-cmd">Tools &amp; engineering skills</span>
         </div>
-        <div className="skills-grid">
-          {skills.map((skill) => (
-            <div key={skill.id} className="skill-tile">
-              <i
-                className={formatIconClass(skill.icon)}
-                style={{ color: skill.color || "var(--primary)" }}
-              ></i>
-              <span>{skill.name}</span>
-            </div>
-          ))}
-        </div>
+        <span className="card-meta-pill">{skills.length} tools</span>
+      </div>
+
+      <div className="skills-grid">
+        {skills.map((skill, idx) => (
+          <div key={skill.id || idx} className="skill-tile">
+            <span
+              className="skill-corner-dot"
+              style={{ background: ACCENT_DOTS[idx % ACCENT_DOTS.length] }}
+              aria-hidden="true"
+            />
+            <i
+              className={formatIconClass(skill.icon)}
+              style={{ color: resolveIconColor(skill.color) }}
+            ></i>
+            <span>{skill.name}</span>
+          </div>
+        ))}
       </div>
     </section>
   );

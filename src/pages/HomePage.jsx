@@ -14,7 +14,6 @@ import { ContactSection } from "../components/home/ContactSection";
 import { useLenis } from "../hooks/useLenis";
 
 export const HomePage = () => {
-  // Activate butter-smooth Lenis scroll
   useLenis();
 
   return (
@@ -22,16 +21,18 @@ export const HomePage = () => {
       <ScrollProgress />
       <Navbar />
 
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <JourneySection />
-        <SkillsSection />
-        <ServicesSection />
-        <ProjectsSection />
-        <GallerySection />
-        <ContactSection />
-      </main>
+      <div className="container">
+        <main className="public-main">
+          <HeroSection />
+          <AboutSection />
+          <JourneySection />
+          <SkillsSection />
+          <ServicesSection />
+          <ProjectsSection />
+          <GallerySection />
+          <ContactSection />
+        </main>
+      </div>
 
       <Footer />
       <ScrollToTop />

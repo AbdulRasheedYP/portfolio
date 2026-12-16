@@ -29,7 +29,7 @@ export const ProjectsTab = () => {
   const [editingProject, setEditingProject] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
-  const [syncingJobPilot, setSyncingJobPilot] = useState(false);
+  const [syncingTemplateId, setSyncingTemplateId] = useState(null);
 
   const initialForm = {
     title: "",
@@ -195,25 +195,41 @@ export const ProjectsTab = () => {
     }
   };
 
-  const handleSyncJobPilot = async () => {
-    const jobPilotTemplate = FALLBACK_PROJECTS.find((p) => p.id === "proj-jobpilot-ai");
-    if (!jobPilotTemplate) {
-      toast.error("JobPilot AI template not found.");
+  const handleSyncTemplate = async (projectId, label) => {
+    const template = FALLBACK_PROJECTS.find((p) => p.id === projectId);
+    if (!template) {
+      toast.error(`${label} template not found.`);
       return;
     }
 
-    setSyncingJobPilot(true);
+    setSyncingTemplateId(projectId);
     try {
-      const { id, ...payload } = jobPilotTemplate;
+      const { id, ...payload } = template;
       await upsertProjectDoc(id, payload);
-      toast.success("JobPilot AI synced to Firestore with 7 screenshots & details!");
+      const count = Array.isArray(payload.images) ? payload.images.length : 0;
+      toast.success(`${label} synced to Firestore with ${count} screenshots & details!`);
     } catch (err) {
       console.error(err);
-      toast.error("Failed to sync JobPilot AI: " + err.message);
+      toast.error(`Failed to sync ${label}: ` + err.message);
     } finally {
-      setSyncingJobPilot(false);
+      setSyncingTemplateId(null);
     }
   };
+
+  const syncTemplates = [
+    {
+      id: "proj-jobpilot-ai",
+      label: "Sync JobPilot AI",
+      title: "Push JobPilot AI case study and 7 screenshots to Firestore",
+      name: "JobPilot AI"
+    },
+    {
+      id: "proj-travel-planning-agent",
+      label: "Sync Travel Agent",
+      title: "Push Travel Planning Agent case study and 4 screenshots to Firestore",
+      name: "Travel Planning Agent"
+    }
+  ];
 
   return (
     <div className="space-y-6">
@@ -226,19 +242,25 @@ export const ProjectsTab = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <button
-            onClick={handleSyncJobPilot}
-            disabled={syncingJobPilot}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors text-sm disabled:opacity-60"
-            title="Push JobPilot AI case study and 7 screenshots to Firestore"
-          >
-            {syncingJobPilot ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <RefreshCw className="w-4 h-4" />
-            )}
-            <span>Sync JobPilot AI</span>
-          </button>
+          {syncTemplates.map((tpl) => {
+            const isSyncing = syncingTemplateId === tpl.id;
+            return (
+              <button
+                key={tpl.id}
+                onClick={() => handleSyncTemplate(tpl.id, tpl.name)}
+                disabled={Boolean(syncingTemplateId)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors text-sm disabled:opacity-60"
+                title={tpl.title}
+              >
+                {isSyncing ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4" />
+                )}
+                <span>{tpl.label}</span>
+              </button>
+            );
+          })}
 
           <button
             onClick={handleOpenAdd}

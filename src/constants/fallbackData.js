@@ -211,6 +211,56 @@ export const FALLBACK_PROJECTS = [
       "Resend Email OTP, Google OAuth 2.0 & JWT Session Revocation via token_version",
       "Razorpay Plan Upgrades & Daily Quota Enforcement Backed by 94 Pytest + 7 Vitest Tests"
     ]
+  },
+  {
+    id: "proj-travel-planning-agent",
+    title: "Travel Planning Agent",
+    category: "python",
+    description: "AI-powered multi-step travel itinerary planner using Django REST Framework, React, PostgreSQL with pgvector RAG, Google Gemini API, and live Open-Meteo weather telemetry.",
+    longDescription: "Travel Planning Agent (TravelAI) is a full-stack AI itinerary orchestration platform built with Django REST Framework, React, Tailwind CSS, and PostgreSQL with pgvector. It executes a multi-step agent workflow: a Planner decomposes user trip parameters (origin, destination, budget, duration, and travelers) into structured tasks, while an Executor coordinates live Open-Meteo geocoding and meteorological telemetry alongside pgvector cosine-similarity RAG retrieval over curated destination guides. Using Google Gemini structured JSON output, it generates weather-adapted day-wise itineraries and validates itinerary duration and INR budget thresholds with graceful fallbacks.",
+    image: "/img/travel-agent-1.png",
+    images: [
+      {
+        url: "/img/travel-agent-1.png",
+        title: "TravelAI Landing & Hero Experience",
+        desc: "Responsive travel discovery storefront with quick-jump navigation to the trip planner and an immersive hero call-to-action built with React and Tailwind CSS."
+      },
+      {
+        url: "/img/travel-agent-2.png",
+        title: "Interactive Trip Parameters & Budget Form",
+        desc: "Structured trip configuration form capturing starting location, destination, total budget in INR, trip duration, and traveler count before dispatching to the DRF workflow endpoint."
+      },
+      {
+        url: "/img/travel-agent-3.png",
+        title: "RAG-Grounded Day-Wise Itinerary Cards",
+        desc: "Personalized multi-day schedule generated via Google Gemini structured JSON schemas and pgvector cosine-similarity retrieval over curated local travel guides, grouped logically by nearby spots."
+      },
+      {
+        url: "/img/travel-agent-4.png",
+        title: "Live Open-Meteo Weather Telemetry & Validation",
+        desc: "Real-time destination weather dashboard displaying temperature, humidity, wind speed, and precipitation fetched from Open-Meteo alongside duration/budget validation warnings and weather fallback handling."
+      }
+    ],
+    techStack: [
+      "Python",
+      "Django REST Framework",
+      "React",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "pgvector",
+      "Google Gemini API",
+      "Open-Meteo API"
+    ],
+    githubUrl: "https://github.com/AbdulRasheedYP/Travel-Planning-Agent",
+    liveUrl: "",
+    features: [
+      "Multi-Step Planner & Executor Agent Workflow (Weather, RAG Retrieval, LLM Generation, Validation)",
+      "PostgreSQL + pgvector Cosine-Similarity RAG Pipeline with Chunking & Gemini Embeddings",
+      "Structured JSON Itinerary Generation via Google Gemini API (gemini-3.8-flash)",
+      "Live Geocoding & Meteorological Telemetry via Open-Meteo API with Graceful Fallback",
+      "Deterministic Duration & INR Budget Validation with Real-Time Travel Notices",
+      "Responsive React + Tailwind CSS Frontend with Instant Day-Wise Itinerary Cards"
+    ]
   }
 ];
 

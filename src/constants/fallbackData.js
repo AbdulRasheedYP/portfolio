@@ -407,7 +407,7 @@ export const FALLBACK_JOURNEY = [
     icon: "GraduationCap",
     description:
       "Developed strong quantitative reasoning, structured analytical thinking, and an in-depth understanding of commercial workflows and business logic.",
-    skills: ["Business Workflows", "Data Logic", "Systematic Analysis"]
+    skills: []
   },
   {
     id: "j-brototype",

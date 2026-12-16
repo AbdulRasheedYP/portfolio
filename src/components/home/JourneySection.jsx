@@ -69,16 +69,6 @@ export const JourneySection = () => {
           <h3>{academic.title}</h3>
           {academic.subtitle && <p className="git-sub">{academic.subtitle}</p>}
           {academic.description && <p className="git-desc">{academic.description}</p>}
-
-          {Array.isArray(academic.skills) && academic.skills.length > 0 && (
-            <div className="tag-row">
-              {academic.skills.map((skill, sIdx) => (
-                <span key={sIdx} className="sq-tag">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          )}
         </article>
 
         {/* Active Tech Milestone (2025 - Present) */}

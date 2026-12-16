@@ -835,7 +835,7 @@ button {
    ============================================================ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 12px;
 }
 
@@ -844,12 +844,12 @@ button {
   background: var(--bg-tile);
   border: 1px solid var(--border);
   border-radius: var(--radius-tile);
-  padding: 20px 14px 16px;
+  padding: 18px 12px 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   text-align: center;
   transition: transform var(--transition), border-color var(--transition);
 }
@@ -860,8 +860,8 @@ button {
 
 .skill-corner-dot {
   position: absolute;
-  top: 9px;
-  left: 9px;
+  top: 8px;
+  left: 8px;
   width: 6px;
   height: 6px;
   border-radius: 1.5px;
@@ -869,14 +869,14 @@ button {
 }
 
 .skill-tile i {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
 }
 
 .skill-tile span {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text);
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 .services-grid {
@@ -1529,7 +1529,7 @@ button {
 
 .screenshot-interactive-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: 20px;
   margin-bottom: 20px;
   align-items: stretch;

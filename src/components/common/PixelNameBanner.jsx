@@ -1,38 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useId, useMemo } from "react";
 import { THEMES } from "../../constants/theme";
 import { useTheme } from "../../context/ThemeContext";
-
-const GLYPHS = {
-  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
-  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
-  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
-  D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
-  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
-  G: ["01110", "10001", "10000", "10111", "10001", "10001", "01110"],
-  H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
-  I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
-  J: ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
-  K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
-  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
-  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
-  N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
-  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
-  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
-  Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
-  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
-  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
-  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
-  U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
-  V: ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
-  W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
-  X: ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
-  Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
-  Z: ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
-  " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
-  ".": ["00000", "00000", "00000", "00000", "00000", "01100", "01100"],
-  "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"]
-};
+import { SOLID_GLYPHS } from "./solidFontPaths";
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -48,8 +17,14 @@ function mulberry32(seed) {
 export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
   const { theme } = useTheme();
   const { squares, pixelLit, pixelPeak, pixelFlash } = THEMES[theme] || THEMES.light;
+  const uid = useId().replace(/:/g, "");
+  const clipId = `solid-name-clip-${uid}`;
+  const sheenId = `solid-name-sheen-${uid}`;
 
-  const { cols, rows, cells, sweepBuckets } = useMemo(() => {
+  const step = 15;
+  const size = 12;
+
+  const { cols, rows, cells, letters, sweepBuckets } = useMemo(() => {
     const clean = String(text || "ABDUL RASHEED")
       .toUpperCase()
       .replace(/\s+YP$/, "")
@@ -69,20 +44,22 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
     const totalRows = 7 + padY * 2;
     const offsetX = Math.floor((totalCols - textCols) / 2);
 
-    const matrix = Array.from({ length: totalRows }, () => Array(totalCols).fill(false));
+    const glyphItems = [];
     let curCol = offsetX;
-    tokens.forEach((ch) => {
+    tokens.forEach((ch, idx) => {
       if (ch === " ") {
         curCol += spaceCols + 1;
         return;
       }
-      const glyph = GLYPHS[ch] || GLYPHS[" "];
-      for (let r = 0; r < 7; r += 1) {
-        for (let c = 0; c < 5; c += 1) {
-          if (glyph[r][c] === "1") {
-            matrix[padY + r][curCol + c] = true;
-          }
-        }
+      const d = SOLID_GLYPHS[ch];
+      if (d) {
+        glyphItems.push({
+          key: `${idx}-${ch}`,
+          x: curCol * step,
+          y: padY * step,
+          d,
+          colRatio: (curCol + 2.5) / totalCols
+        });
       }
       curCol += 6;
     });
@@ -95,18 +72,21 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
         items.push({
           r,
           c,
-          lit: matrix[r][c],
           randLevel: Math.floor(rand() * 5),
           bucket: Math.min(buckets - 1, Math.floor((c / totalCols) * buckets))
         });
       }
     }
 
-    return { cols: totalCols, rows: totalRows, cells: items, sweepBuckets: buckets };
+    return {
+      cols: totalCols,
+      rows: totalRows,
+      cells: items,
+      letters: glyphItems,
+      sweepBuckets: buckets
+    };
   }, [text]);
 
-  const step = 15;
-  const size = 12;
   const width = cols * step - (step - size);
   const height = rows * step - (step - size);
 
@@ -114,12 +94,10 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
     let css = "";
     for (let b = 0; b < sweepBuckets; b += 1) {
       const tCol = 7 + (b / (sweepBuckets - 1)) * 14;
-      const tSweep = 25 + (b / (sweepBuckets - 1)) * 10;
-      const tSweep2 = 58 + (b / (sweepBuckets - 1)) * 10;
       css += `
         @keyframes px-base-${b} {
           0%, 1% { opacity: 0; transform: scale(0.4); }
-          5%, 90% { opacity: 0.55; transform: scale(1); }
+          5%, 90% { opacity: 0.42; transform: scale(1); }
           95%, 100% { opacity: 0; transform: scale(0.4); }
         }
         @keyframes px-rand-${b} {
@@ -127,20 +105,48 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
           4%, ${tCol.toFixed(2)}% { opacity: 1; transform: scale(1); }
           ${(tCol + 3).toFixed(2)}%, 100% { opacity: 0; transform: scale(0.6); }
         }
-        @keyframes px-lit-${b} {
-          0%, ${(tCol - 1).toFixed(2)}% { opacity: 0; transform: scale(0.4); fill: ${pixelLit}; }
-          ${(tCol + 2).toFixed(2)}% { opacity: 1; transform: scale(1.16); fill: ${pixelPeak}; }
-          ${(tCol + 4.5).toFixed(2)}%, ${(tSweep - 1).toFixed(2)}% { opacity: 1; transform: scale(1); fill: ${pixelLit}; }
-          ${(tSweep + 1.5).toFixed(2)}% { opacity: 1; transform: scale(1.08); fill: ${pixelFlash}; }
-          ${(tSweep + 4).toFixed(2)}%, ${(tSweep2 - 1).toFixed(2)}% { opacity: 1; transform: scale(1); fill: ${pixelLit}; }
-          ${(tSweep2 + 1.5).toFixed(2)}% { opacity: 1; transform: scale(1.08); fill: ${pixelFlash}; }
-          ${(tSweep2 + 4).toFixed(2)}%, 90% { opacity: 1; transform: scale(1); fill: ${pixelLit}; }
-          95%, 100% { opacity: 0; transform: scale(0.4); fill: ${pixelLit}; }
-        }
       `;
     }
+
+    letters.forEach((lt, idx) => {
+      const tIn = 7 + lt.colRatio * 14;
+      css += `
+        @keyframes solid-lt-${uid}-${idx} {
+          0%, ${(tIn - 1).toFixed(2)}% { opacity: 0; transform: scale(0.92); fill: ${pixelLit}; }
+          ${(tIn + 2.2).toFixed(2)}% { opacity: 1; transform: scale(1.03); fill: ${pixelPeak}; }
+          ${(tIn + 4.8).toFixed(2)}%, 90% { opacity: 1; transform: scale(1); fill: ${pixelLit}; }
+          95%, 100% { opacity: 0; transform: scale(0.96); fill: ${pixelLit}; }
+        }
+      `;
+    });
+
+    const sweepW = Math.round(width * 0.28);
+    css += `
+      @keyframes solid-sheen-${uid} {
+        0%, 23% { opacity: 0; transform: translateX(${-sweepW}px); }
+        25% { opacity: 0.75; }
+        38% { opacity: 0.75; transform: translateX(${width + sweepW}px); }
+        39%, 56% { opacity: 0; transform: translateX(${-sweepW}px); }
+        58% { opacity: 0.75; }
+        71% { opacity: 0.75; transform: translateX(${width + sweepW}px); }
+        72%, 100% { opacity: 0; transform: translateX(${width + sweepW}px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .solid-letter-${uid} {
+          animation: none !important;
+          opacity: 1 !important;
+        }
+        .solid-sheen-rect-${uid} {
+          animation: none !important;
+          opacity: 0 !important;
+        }
+      }
+    `;
+
     return css;
-  }, [sweepBuckets, pixelLit, pixelPeak, pixelFlash]);
+  }, [sweepBuckets, letters, width, uid, pixelLit, pixelPeak]);
+
+  const sweepWidth = Math.round(width * 0.28);
 
   return (
     <div className="pixel-name-wrap" aria-label={text}>
@@ -150,7 +156,26 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
         role="img"
         aria-label={text}
       >
+        <defs>
+          <clipPath id={clipId}>
+            {letters.map((lt) => (
+              <path
+                key={lt.key}
+                d={lt.d}
+                transform={`translate(${lt.x}, ${lt.y})`}
+                clipRule="evenodd"
+              />
+            ))}
+          </clipPath>
+          <linearGradient id={sheenId} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor={pixelFlash} stopOpacity="0" />
+            <stop offset="50%" stopColor={pixelFlash} stopOpacity="0.65" />
+            <stop offset="100%" stopColor={pixelFlash} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
         <style>{keyframeCss}</style>
+
         {cells.map((cell) => {
           const x = cell.c * step;
           const y = cell.r * step;
@@ -165,7 +190,7 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
                 height={size}
                 rx="2.6"
                 fill={squares[0]}
-                opacity="0.55"
+                opacity="0.42"
               />
               {cell.randLevel > 0 && (
                 <rect
@@ -180,22 +205,35 @@ export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
                   opacity="0"
                 />
               )}
-              {cell.lit && (
-                <rect
-                  className="px-sq"
-                  style={{ animationName: `px-lit-${cell.bucket}` }}
-                  x={x}
-                  y={y}
-                  width={size}
-                  height={size}
-                  rx="2.6"
-                  fill={pixelLit}
-                  opacity="1"
-                />
-              )}
             </React.Fragment>
           );
         })}
+
+        {letters.map((lt, idx) => (
+          <g key={lt.key} transform={`translate(${lt.x}, ${lt.y})`}>
+            <path
+              className={`px-sq solid-letter-${uid}`}
+              style={{ animationName: `solid-lt-${uid}-${idx}` }}
+              d={lt.d}
+              fillRule="evenodd"
+              fill={pixelLit}
+              opacity="1"
+            />
+          </g>
+        ))}
+
+        <g clipPath={`url(#${clipId})`} pointerEvents="none">
+          <rect
+            className={`px-sq solid-sheen-rect-${uid}`}
+            style={{ animationName: `solid-sheen-${uid}` }}
+            x={0}
+            y={0}
+            width={sweepWidth}
+            height={height}
+            fill={`url(#${sheenId})`}
+            opacity="0"
+          />
+        </g>
       </svg>
     </div>
   );

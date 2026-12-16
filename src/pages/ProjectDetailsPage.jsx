@@ -230,13 +230,13 @@ export const ProjectDetailsPage = () => {
               aria-label="Toggle theme"
             >
               {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-              <span>{theme === "light" ? "Dark" : "Light"}</span>
+              <span className="details-theme-label">{theme === "light" ? "Dark" : "Light"}</span>
             </button>
-            <Link to="/#projects" className="btn btn-outline">
-              <i className="fas fa-arrow-left"></i> All Projects
+            <Link to="/#projects" className="btn btn-outline details-nav-btn">
+              <i className="fas fa-arrow-left"></i> <span>Projects</span>
             </Link>
-            <Link to="/#contact" className="btn btn-filled">
-              Contact Me
+            <Link to="/#contact" className="btn btn-filled details-nav-btn">
+              <span>Contact</span>
             </Link>
           </div>
         </div>

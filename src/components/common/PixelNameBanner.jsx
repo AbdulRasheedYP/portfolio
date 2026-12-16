@@ -16,7 +16,7 @@ function mulberry32(seed) {
 
 export const PixelNameBanner = ({ text = "ABDUL RASHEED" }) => {
   const { theme } = useTheme();
-  const { squares, pixelLit, pixelPeak, pixelFlash } = THEMES[theme] || THEMES.light;
+  const { squares, pixelLit, pixelPeak, pixelFlash } = THEMES[theme] || THEMES.dark;
   const uid = useId().replace(/:/g, "");
   const clipId = `solid-name-clip-${uid}`;
   const sheenId = `solid-name-sheen-${uid}`;

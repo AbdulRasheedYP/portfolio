@@ -152,8 +152,13 @@ export const FALLBACK_PROJECTS = [
     category: "python",
     description: "Automated AI job discovery & 3-layer deterministic CV validation platform built with FastAPI, React, and Neon PostgreSQL, scoring real employer openings against parsed resumes.",
     longDescription: "JobPilot AI is a full-stack career intelligence and job validation platform built with FastAPI, React 18, and Neon PostgreSQL. Rather than returning unverified aggregator links, it executes a 3-layer deterministic validation pipeline: checking search criteria and official employer URLs (Gate 1), filtering out ineligible roles across experience, location, work mode, and freshness (Gate 2), and computing a weighted 0–100% CV match score across Skills (40%), Role (25%), Experience (15%), Location/Mode (10%), and Education (10%) (Gate 3). It features PDF/DOCX CV parsing, a 5-stage live agent execution funnel, application pipeline tracking, Resend Email OTP & Google OAuth 2.0 authentication with token revocation, and Razorpay plan upgrades backed by 94 Pytest and 7 Vitest tests.",
-    image: "/img/jobpilot-1.png",
+    image: "/img/jobpilot-7.png",
     images: [
+      {
+        url: "/img/jobpilot-7.png",
+        title: "Secure Onboarding, Email OTP & Google OAuth 2.0",
+        desc: "Dual-mode Sign In and Create Account portal supporting verified Email OTP flows via Resend, Google OAuth 2.0 sign-in, encrypted JWT sessions with token_version revocation, and rate-limited auth endpoints."
+      },
       {
         url: "/img/jobpilot-1.png",
         title: "Dashboard Overview & Career KPIs",
@@ -183,11 +188,6 @@ export const FALLBACK_PROJECTS = [
         url: "/img/jobpilot-6.png",
         title: "Applications Pipeline Tracker",
         desc: "End-to-end application CRM tracking submitted and self-tracked roles across Applied, Interviewing, Offer, Rejected, and Withdrawn stages with confirmation status and interview notes."
-      },
-      {
-        url: "/img/jobpilot-7.png",
-        title: "Secure Onboarding, Email OTP & Google OAuth 2.0",
-        desc: "Dual-mode Sign In and Create Account portal supporting verified Email OTP flows via Resend, Google OAuth 2.0 sign-in, encrypted JWT sessions with token_version revocation, and rate-limited auth endpoints."
       }
     ],
     techStack: [

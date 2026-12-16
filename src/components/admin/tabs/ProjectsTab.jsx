@@ -228,6 +228,12 @@ export const ProjectsTab = () => {
       label: "Sync Travel Agent",
       title: "Push Travel Planning Agent case study and 4 screenshots to Firestore",
       name: "Travel Planning Agent"
+    },
+    {
+      id: "proj-hired",
+      label: "Sync HireD",
+      title: "Push HireD case study and 10 screenshots to Firestore",
+      name: "HireD"
     }
   ];
 

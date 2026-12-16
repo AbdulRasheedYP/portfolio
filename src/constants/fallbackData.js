@@ -261,6 +261,87 @@ export const FALLBACK_PROJECTS = [
       "Deterministic Duration & INR Budget Validation with Real-Time Travel Notices",
       "Responsive React + Tailwind CSS Frontend with Instant Day-Wise Itinerary Cards"
     ]
+  },
+  {
+    id: "proj-hired",
+    title: "HireD — B2B Fleet & Trip Operations",
+    category: "python",
+    description: "Enterprise B2B driver & corporate trip operations platform uniting Admin Portal, Partner Portal, Flutter Driver App, and a FastAPI + PostgreSQL modular monolith across the full Request -> Settle lifecycle.",
+    longDescription: "HireD is a full-scale B2B mobility and driver operations platform built with a FastAPI modular monolith, PostgreSQL, SQLAlchemy, React 18 TypeScript portals, and a Flutter driver application. It orchestrates the complete corporate transportation lifecycle — Request -> Assign -> Execute -> Verify -> Settle -> Report — across dedicated Admin Operations and Partner portals. Core engineering modules include regional multi-tenant isolation, RBAC with role/user permission grants and audit history, 4-document driver KYC onboarding, odometer & vehicle-condition evidence capture with distance review holds, immutable versioned driver rate charts with day/night tiers, monthly salary runs, B2B credit control, client invoicing, and CSV operational reporting.",
+    image: "/img/hired-1.png",
+    images: [
+      {
+        url: "/img/hired-1.png",
+        title: "Admin Operations Portal Sign-In",
+        desc: "Cookie-backed session authentication portal with CSRF token enforcement, role-gated access control, and dedicated isolation separating Admin staff, B2B Partners, and Driver apps."
+      },
+      {
+        url: "/img/hired-2.png",
+        title: "Operations Command Dashboard",
+        desc: "Real-time regional dispatch console aggregating orders awaiting review, unassigned trips, ongoing trips, pending verification statements, and driver leave & escalation queues."
+      },
+      {
+        url: "/img/hired-3.png",
+        title: "Corporate Enquiries & Orders Register",
+        desc: "Unified order inbox filtering Partner Portal submissions and WhatsApp/phone bookings entered by operations admins across regions with instant review workflows."
+      },
+      {
+        url: "/img/hired-4.png",
+        title: "Live Trips Dispatch & Lifecycle Tracking",
+        desc: "End-to-end trip board monitoring Unassigned, Assigned, Ongoing, and Closed states with execution plans, manual trip adjustments, driver assignment actions, and trip evidence inspection."
+      },
+      {
+        url: "/img/hired-5.png",
+        title: "Active Driver Directory & Presence",
+        desc: "Workforce directory displaying real-time app online status, active region eligibility, engagement models (Salaried, Commission FT, Outsourced), and live ongoing trip badges."
+      },
+      {
+        url: "/img/hired-6.png",
+        title: "Driver Onboarding & KYC Document Queue",
+        desc: "Structured applicant pipeline tracking Driver License, Aadhaar, PAN, and Police Clearance verification progress before activating drivers into regional dispatch pools."
+      },
+      {
+        url: "/img/hired-7.png",
+        title: "B2B Partner Companies & Commercial Profiles",
+        desc: "Client organization registry managing GSTIN records, corporate contact personnel, assigned pickup regions, active status, and cumulative order & trip volumes."
+      },
+      {
+        url: "/img/hired-8.png",
+        title: "Driver Payroll & Immutable Rate Charts",
+        desc: "Financial compensation engine featuring versioned distance-tier rate charts (Day/Night base fares and per-km rates), salaried incentive rules, outsourced agreements, and monthly salary runs."
+      },
+      {
+        url: "/img/hired-9.png",
+        title: "Operations, Payroll & Billing Audit Reports",
+        desc: "Regional reporting suite covering Live Trip Reports, Order Outcomes, Driver Delays, Trip Payroll variance, and Billing Reconciliation with 1-click CSV exports."
+      },
+      {
+        url: "/img/hired-10.png",
+        title: "Partner Portal — Corporate Overview & Credit Ledger",
+        desc: "Self-service B2B client portal providing real-time journey tracking alongside live company credit utilization, unbilled completed trips, reserved amounts, and monthly statements."
+      }
+    ],
+    techStack: [
+      "Python 3.12",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "React 18 (TypeScript)",
+      "Tailwind CSS",
+      "Flutter",
+      "Docker"
+    ],
+    githubUrl: "",
+    liveUrl: "",
+    features: [
+      "Modular Monolith Backend (Auth, RBAC, Regions, Orders, Trips, Evidence, Payroll & Client Finance)",
+      "Separate Admin Operations Portal, B2B Partner Portal (React + TypeScript) & Flutter Driver App",
+      "4-Document Driver KYC Onboarding Pipeline with Verification & Rejection Workflows",
+      "Trip Execution Readiness, Odometer Evidence Review Holds & Receiver OTP Closure",
+      "Immutable Versioned Driver Rate Charts with Day/Night Tiers, Payout Snapshots & Salary Runs",
+      "B2B Credit Limit Enforcement, Locked Tariffs/Packages & Monthly Billing Statements",
+      "Fine-Grained RBAC Role Matrix, Regional Isolation & Full Permission Audit History"
+    ]
   }
 ];
 

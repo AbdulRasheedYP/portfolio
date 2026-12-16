@@ -6,12 +6,15 @@ import {
   Loader2,
   ExternalLink,
   Github,
-  Image as ImageIcon
+  Image as ImageIcon,
+  RefreshCw
 } from "lucide-react";
 import { usePortfolio } from "../../../context/PortfolioContext";
 import { useToast } from "../../../context/ToastContext";
+import { FALLBACK_PROJECTS } from "../../../constants/fallbackData";
 import {
   addProjectDoc,
+  upsertProjectDoc,
   updateProjectDoc,
   deleteProjectDoc
 } from "../../../firebase/services";
@@ -26,6 +29,7 @@ export const ProjectsTab = () => {
   const [editingProject, setEditingProject] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+  const [syncingJobPilot, setSyncingJobPilot] = useState(false);
 
   const initialForm = {
     title: "",
@@ -191,6 +195,26 @@ export const ProjectsTab = () => {
     }
   };
 
+  const handleSyncJobPilot = async () => {
+    const jobPilotTemplate = FALLBACK_PROJECTS.find((p) => p.id === "proj-jobpilot-ai");
+    if (!jobPilotTemplate) {
+      toast.error("JobPilot AI template not found.");
+      return;
+    }
+
+    setSyncingJobPilot(true);
+    try {
+      const { id, ...payload } = jobPilotTemplate;
+      await upsertProjectDoc(id, payload);
+      toast.success("JobPilot AI synced to Firestore with 7 screenshots & details!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to sync JobPilot AI: " + err.message);
+    } finally {
+      setSyncingJobPilot(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -201,13 +225,29 @@ export const ProjectsTab = () => {
           </p>
         </div>
 
-        <button
-          onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-black bg-primary hover:bg-primary-hover transition-colors text-sm shadow-md shadow-primary/20 shrink-0"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add New Project</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            onClick={handleSyncJobPilot}
+            disabled={syncingJobPilot}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors text-sm disabled:opacity-60"
+            title="Push JobPilot AI case study and 7 screenshots to Firestore"
+          >
+            {syncingJobPilot ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <RefreshCw className="w-4 h-4" />
+            )}
+            <span>Sync JobPilot AI</span>
+          </button>
+
+          <button
+            onClick={handleOpenAdd}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-black bg-primary hover:bg-primary-hover transition-colors text-sm shadow-md shadow-primary/20"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add New Project</span>
+          </button>
+        </div>
       </div>
 
       {/* Projects Grid */}

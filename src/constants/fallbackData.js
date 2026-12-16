@@ -145,6 +145,72 @@ export const FALLBACK_PROJECTS = [
       "Product Filtering, Search & Stock Management",
       "RESTful API Endpoints with Django REST Framework"
     ]
+  },
+  {
+    id: "proj-jobpilot-ai",
+    title: "JobPilot AI",
+    category: "python",
+    description: "Automated AI job discovery & 3-layer deterministic CV validation platform built with FastAPI, React, and Neon PostgreSQL, scoring real employer openings against parsed resumes.",
+    longDescription: "JobPilot AI is a full-stack career intelligence and job validation platform built with FastAPI, React 18, and Neon PostgreSQL. Rather than returning unverified aggregator links, it executes a 3-layer deterministic validation pipeline: checking search criteria and official employer URLs (Gate 1), filtering out ineligible roles across experience, location, work mode, and freshness (Gate 2), and computing a weighted 0–100% CV match score across Skills (40%), Role (25%), Experience (15%), Location/Mode (10%), and Education (10%) (Gate 3). It features PDF/DOCX CV parsing, a 5-stage live agent execution funnel, application pipeline tracking, Resend Email OTP & Google OAuth 2.0 authentication with token revocation, and Razorpay plan upgrades backed by 94 Pytest and 7 Vitest tests.",
+    image: "/img/jobpilot-1.png",
+    images: [
+      {
+        url: "/img/jobpilot-1.png",
+        title: "Dashboard Overview & Career KPIs",
+        desc: "Unified workspace overview displaying 4/4 profile setup completion, total agent runs, verified matches, and saved/applied counts alongside the Top Validated Real Jobs feed with instant CV match scores."
+      },
+      {
+        url: "/img/jobpilot-2.png",
+        title: "CV Parser & Candidate Profile Manager",
+        desc: "Interactive resume ingestion supporting PDF and DOCX uploads with automatic extraction and inline editing of personal details, core skills, work experience, and education credentials."
+      },
+      {
+        url: "/img/jobpilot-3.png",
+        title: "Search Criteria & Deterministic Validation Rules",
+        desc: "Granular role taxonomy across 18 industry categories, global location selectors, work mode filters, experience thresholds, and date posted windows passed directly to live job APIs and pre-DB validators."
+      },
+      {
+        url: "/img/jobpilot-4.png",
+        title: "5-Stage Live Agent Execution Funnel",
+        desc: "Real-time wave pipeline (Plan -> Execute -> Validate -> Decide -> Ready) tracing raw job ingestion across JSearch and Adzuna feeds, deterministic rule filtering breakdown, deduplication, and top match selection."
+      },
+      {
+        url: "/img/jobpilot-5.png",
+        title: "Validated Real Jobs & Weighted Match Scorecards",
+        desc: "Pre-screened job cards displaying four verification gate badges (Official URL Verified, Freshness & Role Match, Eligibility Gate, CV Score %), skill match rationale, bookmarking, and direct employer apply links."
+      },
+      {
+        url: "/img/jobpilot-6.png",
+        title: "Applications Pipeline Tracker",
+        desc: "End-to-end application CRM tracking submitted and self-tracked roles across Applied, Interviewing, Offer, Rejected, and Withdrawn stages with confirmation status and interview notes."
+      },
+      {
+        url: "/img/jobpilot-7.png",
+        title: "Secure Onboarding, Email OTP & Google OAuth 2.0",
+        desc: "Dual-mode Sign In and Create Account portal supporting verified Email OTP flows via Resend, Google OAuth 2.0 sign-in, encrypted JWT sessions with token_version revocation, and rate-limited auth endpoints."
+      }
+    ],
+    techStack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "Tailwind CSS",
+      "PostgreSQL (Neon)",
+      "SQLAlchemy",
+      "Google OAuth 2.0",
+      "Razorpay"
+    ],
+    githubUrl: "https://github.com/AbdulRasheedYP/jobpilot-ai",
+    liveUrl: "https://github.com/AbdulRasheedYP/jobpilot-ai",
+    features: [
+      "3-Layer Deterministic Validation Pipeline (Gate 1 URL/Criteria, Gate 2 Eligibility, Gate 3 CV Match Score)",
+      "Weighted 0–100% CV Scoring Engine (Skills 40%, Role 25%, Experience 15%, Location 10%, Education 10%)",
+      "PDF & DOCX Resume Parsing with Editable Skills, Experience & Education Sections",
+      "5-Stage Live Agent Execution Funnel with Deduplication & Rejection Breakdown",
+      "Application Pipeline Tracker Across Applied, Interviewing, Offer & Rejected Stages",
+      "Resend Email OTP, Google OAuth 2.0 & JWT Session Revocation via token_version",
+      "Razorpay Plan Upgrades & Daily Quota Enforcement Backed by 94 Pytest + 7 Vitest Tests"
+    ]
   }
 ];
 

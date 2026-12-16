@@ -243,6 +243,18 @@ export const addProjectDoc = async (projectData) => {
   });
 };
 
+export const upsertProjectDoc = async (id, projectData) => {
+  const docRef = doc(db, "projects", id);
+  await setDoc(
+    docRef,
+    {
+      ...projectData,
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+};
+
 export const updateProjectDoc = async (id, projectData) => {
   const docRef = doc(db, "projects", id);
   await updateDoc(docRef, {

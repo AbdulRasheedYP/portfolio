@@ -57,19 +57,28 @@ export const formatBgStyle = (url) => {
 };
 
 export const FALLBACK_SKILLS = [
-  { id: "sk-python", name: "Python", icon: "Code2", color: "#3776AB", order: 1 },
-  { id: "sk-django", name: "Django", icon: "Server", color: "#092E20", order: 2 },
-  { id: "sk-drf", name: "Django REST Framework", icon: "Network", color: "#a855f7", order: 3 },
-  { id: "sk-postgres", name: "PostgreSQL & SQL", icon: "Database", color: "#336791", order: 4 },
-  { id: "sk-ai-llm", name: "LLM & AI Integration", icon: "Cpu", color: "#10B981", order: 5 },
-  { id: "sk-agentic", name: "Agentic AI & Function Calling", icon: "Sparkles", color: "#06B6D4", order: 6 },
-  { id: "sk-aws", name: "AWS EC2 & Linux", icon: "Globe", color: "#FF9900", order: 7 },
-  { id: "sk-nginx", name: "Gunicorn & Nginx", icon: "Server", color: "#009639", order: 8 },
-  { id: "sk-testing", name: "Pytest & Postman", icon: "CheckCircle", color: "#EC4899", order: 9 },
-  { id: "sk-react", name: "React.js", icon: "Atom", color: "#00d9ff", order: 10 },
-  { id: "sk-js", name: "JavaScript", icon: "FileCode2", color: "#F7DF1E", order: 11 },
-  { id: "sk-tailwind", name: "Tailwind CSS", icon: "Palette", color: "#38BDF8", order: 12 },
-  { id: "sk-git", name: "Git & GitHub", icon: "GitBranch", color: "#F05032", order: 13 }
+  { id: "sk-python", name: "Python", icon: "fab fa-python", color: "#3776AB", order: 1 },
+  { id: "sk-django", name: "Django", icon: "fas fa-server", color: "#10B981", order: 2 },
+  { id: "sk-fastapi", name: "FastAPI", icon: "fas fa-bolt", color: "#009688", order: 3 },
+  { id: "sk-postgres", name: "PostgreSQL", icon: "fas fa-database", color: "#4169E1", order: 4 },
+  { id: "sk-react", name: "React", icon: "fab fa-react", color: "#0EA5E9", order: 5 },
+  { id: "sk-js", name: "JavaScript", icon: "fab fa-js", color: "#EAB308", order: 6 },
+  { id: "sk-mysql", name: "MySQL", icon: "fas fa-database", color: "#4479A1", order: 7 },
+  { id: "sk-ai-llm", name: "LLM Integration", icon: "fas fa-microchip", color: "#10B981", order: 8 },
+  { id: "sk-pgvector", name: "pgvector", icon: "fas fa-cubes", color: "#3B82F6", order: 9 },
+  { id: "sk-rag", name: "RAG", icon: "fas fa-search", color: "#0EA5E9", order: 10 },
+  { id: "sk-html5", name: "HTML5", icon: "fab fa-html5", color: "#E34F26", order: 11 },
+  { id: "sk-css3", name: "CSS3", icon: "fab fa-css3-alt", color: "#264DE4", order: 12 },
+  { id: "sk-tailwind", name: "Tailwind CSS", icon: "fas fa-wind", color: "#06B6D4", order: 13 },
+  { id: "sk-docker", name: "Docker", icon: "fab fa-docker", color: "#2496ED", order: 14 },
+  { id: "sk-sqlalchemy", name: "SQLAlchemy", icon: "fas fa-layer-group", color: "#D71F00", order: 15 },
+  { id: "sk-git", name: "Git", icon: "fab fa-git-alt", color: "#F05032", order: 16 },
+  { id: "sk-linux", name: "Linux", icon: "fab fa-linux", color: "#F59E0B", order: 17 },
+  { id: "sk-aws", name: "AWS", icon: "fab fa-aws", color: "#FF9900", order: 18 },
+  { id: "sk-nginx", name: "Nginx", icon: "fas fa-server", color: "#009639", order: 19 },
+  { id: "sk-cicd", name: "CI/CD", icon: "fas fa-sync-alt", color: "#2088FF", order: 20 },
+  { id: "sk-postman", name: "Postman", icon: "fas fa-paper-plane", color: "#FF6C37", order: 21 },
+  { id: "sk-pytest", name: "Pytest", icon: "fas fa-vial", color: "#0A9EDC", order: 22 }
 ];
 
 export const FALLBACK_SERVICES = [

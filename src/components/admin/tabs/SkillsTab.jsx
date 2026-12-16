@@ -6,8 +6,10 @@ import {
   addSkillDoc,
   updateSkillDoc,
   updateSkillsOrder,
-  deleteSkillDoc
+  deleteSkillDoc,
+  replaceSkillsCollection
 } from "../../../firebase/services";
+import { FALLBACK_SKILLS } from "../../../constants/fallbackData";
 import { sanitizeIcon } from "../../../utils/iconUtils";
 
 export const SkillsTab = () => {
@@ -25,6 +27,7 @@ export const SkillsTab = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [skillToDelete, setSkillToDelete] = useState(null);
   const [cleaningDuplicates, setCleaningDuplicates] = useState(false);
+  const [syncingReadme, setSyncingReadme] = useState(false);
 
   // Local skills state for smooth drag-and-drop
   const [localSkills, setLocalSkills] = useState([]);
@@ -207,6 +210,32 @@ export const SkillsTab = () => {
       toast.error("Failed to clean duplicates: " + err.message);
     } finally {
       setCleaningDuplicates(false);
+    }
+  };
+
+  const handleSyncReadmeSkills = async () => {
+    if (
+      !window.confirm(
+        `Replace your Firestore skills with the ${FALLBACK_SKILLS.length} README skills in the exact same order?`
+      )
+    ) {
+      return;
+    }
+    setSyncingReadme(true);
+    try {
+      await replaceSkillsCollection(localSkills, FALLBACK_SKILLS);
+      const synced = FALLBACK_SKILLS.map((s) => ({ ...s, firestoreId: s.id }));
+      setLocalSkills(synced);
+      if (setSkills) {
+        setSkills(synced);
+        if (setCachedData) setCachedData("skills", synced);
+      }
+      toast.success(`Synced ${FALLBACK_SKILLS.length} skills to match your README!`);
+    } catch (err) {
+      console.error("Sync README skills error:", err);
+      toast.error("Failed to sync skills: " + err.message);
+    } finally {
+      setSyncingReadme(false);
     }
   };
 
@@ -458,10 +487,24 @@ export const SkillsTab = () => {
         <div className="lg:col-span-7">
           <div className="glass-panel p-6 rounded-2xl space-y-3">
             <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-base font-bold text-white">
                   Existing Skills ({localSkills.length})
                 </h3>
+                <button
+                  type="button"
+                  onClick={handleSyncReadmeSkills}
+                  disabled={syncingReadme}
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/20 transition-all flex items-center gap-1.5"
+                  title="Sync Firestore skills to match your GitHub README order"
+                >
+                  {syncingReadme ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <RefreshCw className="w-3 h-3" />
+                  )}
+                  <span>Sync README ({FALLBACK_SKILLS.length})</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleCleanDuplicates}

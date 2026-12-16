@@ -300,6 +300,31 @@ export const deleteSkillDoc = async (id) => {
   await deleteDoc(doc(db, "skills", id));
 };
 
+export const replaceSkillsCollection = async (existingSkills, nextSkills) => {
+  const batch = writeBatch(db);
+  const nextIds = new Set(nextSkills.map((s) => s.id));
+
+  for (const oldSkill of existingSkills || []) {
+    const oldId = oldSkill.firestoreId || oldSkill.id;
+    if (oldId && !nextIds.has(oldId)) {
+      batch.delete(doc(db, "skills", oldId));
+    }
+  }
+
+  for (const skill of nextSkills) {
+    const docRef = doc(db, "skills", skill.id);
+    batch.set(docRef, {
+      name: skill.name,
+      icon: skill.icon,
+      color: skill.color,
+      order: skill.order,
+      updatedAt: serverTimestamp()
+    });
+  }
+
+  await batch.commit();
+};
+
 // --- Services ---
 export const addServiceDoc = async (serviceData) => {
   return await addDoc(collection(db, "services"), {

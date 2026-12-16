@@ -6,8 +6,6 @@ export const AboutSection = () => {
 
   const stats = [
     { label: "Education", value: "B.Com Graduate", icon: "fas fa-graduation-cap", bar: "var(--sq-2)" },
-    { label: "Core Focus", value: "Python & Backend", icon: "fas fa-code", bar: "var(--sq-3)" },
-    { label: "Specialization", value: "AI & API Systems", icon: "fas fa-brain", bar: "var(--sq-4)" },
     { label: "Location", value: settings.location || "Kerala, India", icon: "fas fa-map-marker-alt", bar: "var(--sq-3)" }
   ];
 

@@ -23,7 +23,13 @@ export const fileToDataUrl = (file) => {
 };
 
 // Auto-compress large images via HTML5 canvas for fast load and Firestore storage
-export const compressImage = (file, maxWidth = 1600, maxHeight = 900, quality = 0.75) => {
+export const compressImage = (
+  file,
+  maxWidth = 1600,
+  maxHeight = 900,
+  quality = 0.75,
+  maxBytes = 350 * 1024
+) => {
   return new Promise((resolve) => {
     const isImage =
       (file.type && file.type.startsWith("image/")) ||
@@ -63,9 +69,10 @@ export const compressImage = (file, maxWidth = 1600, maxHeight = 900, quality = 
 
         let compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
 
-        // If still > 350KB, compress further to 0.55 quality
-        if (compressedDataUrl.length > 350 * 1024) {
-          compressedDataUrl = canvas.toDataURL("image/jpeg", 0.55);
+        // Step down quality if needed so multi-image Firestore docs never exceed 1MB limit
+        for (const stepQ of [0.55, 0.42, 0.32]) {
+          if (compressedDataUrl.length <= maxBytes) break;
+          compressedDataUrl = canvas.toDataURL("image/jpeg", Math.min(quality, stepQ));
         }
 
         resolve(compressedDataUrl);
@@ -86,10 +93,11 @@ export const uploadFileToStorage = async (file, path, onProgress) => {
   // Determine content type safely
   let contentType = file.type;
   if (!contentType) {
-    if (file.name.toLowerCase().endsWith(".pdf")) contentType = "application/pdf";
-    else if (file.name.toLowerCase().endsWith(".png")) contentType = "image/png";
-    else if (file.name.toLowerCase().endsWith(".jpg") || file.name.toLowerCase().endsWith(".jpeg")) contentType = "image/jpeg";
-    else contentType = "application/octet-stream";
+    const fileNameLower = (file.name || "").toLowerCase();
+    if (fileNameLower.endsWith(".pdf")) contentType = "application/pdf";
+    else if (fileNameLower.endsWith(".png")) contentType = "image/png";
+    else if (fileNameLower.endsWith(".jpg") || fileNameLower.endsWith(".jpeg")) contentType = "image/jpeg";
+    else contentType = "image/jpeg";
   }
 
   const metadata = { contentType };
@@ -97,7 +105,7 @@ export const uploadFileToStorage = async (file, path, onProgress) => {
 
   if (onProgress) onProgress(30);
 
-  // Attempt 1: Try Firebase Storage with a 3.5s fast timeout
+  // Attempt 1: Try Firebase Storage with a 15s timeout
   try {
     const uploadPromise = (async () => {
       const snapshot = await uploadBytes(storageRef, file, metadata);
@@ -108,7 +116,7 @@ export const uploadFileToStorage = async (file, path, onProgress) => {
     })();
 
     const timeoutPromise = new Promise((_, reject) => {
-      setTimeout(() => reject(new Error("Storage timeout")), 3500);
+      setTimeout(() => reject(new Error("Storage timeout")), 15000);
     });
 
     return await Promise.race([uploadPromise, timeoutPromise]);
@@ -119,41 +127,50 @@ export const uploadFileToStorage = async (file, path, onProgress) => {
       (file.type && file.type.startsWith("image/")) ||
       /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(file.name || "");
 
-    // Attempt 2: If image, auto-compress client-side (works for files of any size)
+    // Attempt 2: If image, auto-compress client-side (fits safely within Firestore doc limits)
     if (isImage) {
       if (onProgress) onProgress(60);
       let maxW = 1280;
       let maxH = 720;
       let q = 0.68;
-      if (path.includes("screenshot")) {
+      let maxBytes = 250 * 1024;
+      if (path.includes("backgrounds")) {
+        maxW = 1080;
+        maxH = 608;
+        q = 0.58;
+        maxBytes = 95 * 1024;
+      } else if (path.includes("screenshot")) {
         maxW = 960;
         maxH = 540;
         q = 0.62;
+        maxBytes = 140 * 1024;
       } else if (path.includes("gallery")) {
         maxW = 800;
         maxH = 600;
-        q = 0.65;
-      } else if (path.includes("profile")) {
+        q = 0.58;
+        maxBytes = 100 * 1024;
+      } else if (path.includes("profile") || path.includes("avatars")) {
         maxW = 500;
         maxH = 500;
-        q = 0.75;
+        q = 0.72;
+        maxBytes = 120 * 1024;
       }
-      const compressed = await compressImage(file, maxW, maxH, q);
+      const compressed = await compressImage(file, maxW, maxH, q, maxBytes);
       if (compressed) {
         if (onProgress) onProgress(100);
         return compressed;
       }
     }
 
-    // Attempt 3: For PDFs or documents up to 2MB
-    if (file.size <= 2 * 1024 * 1024) {
+    // Attempt 3: For PDFs or documents up to 700KB (safe within 1MB Firestore doc limit)
+    if (file.size <= 700 * 1024) {
       if (onProgress) onProgress(70);
       const dataUrl = await fileToDataUrl(file);
       if (onProgress) onProgress(100);
       return dataUrl;
     } else {
       throw new Error(
-        `PDF File size (${(file.size / (1024 * 1024)).toFixed(1)}MB) exceeds 2MB limit. Please upload a PDF under 2MB.`
+        `File size (${(file.size / (1024 * 1024)).toFixed(1)}MB) exceeds fallback limit. Please upload a smaller file or enable Firebase Storage.`
       );
     }
   }

@@ -12,7 +12,25 @@ import {
 
 const PortfolioContext = createContext(null);
 
-const CACHE_VERSION = "cv_sync_v2";
+const CACHE_VERSION = "cv_sync_v3";
+const MEDIA_SETTING_KEYS = [
+  "bgHero",
+  "bgAbout",
+  "bgJourney",
+  "journeyBanner",
+  "bgSkills",
+  "bgServices",
+  "bgProjects",
+  "bgContact",
+  "bgGal1",
+  "bgGal2",
+  "bgGal3",
+  "bgGal4",
+  "bgGal5",
+  "bgGal6",
+  "bgGal7"
+];
+
 export const setCachedData = (key, data) => {
   if (typeof window === "undefined") return;
   try {
@@ -27,8 +45,8 @@ const getCachedData = (key, fallback) => {
   try {
     const currentVer = localStorage.getItem("portfolio_cache_version");
     if (currentVer !== CACHE_VERSION) {
-      // Invalidate old local cache so new CV alignments take effect immediately
-      const keysToClear = ["settings", "skills", "services", "socials", "journey"];
+      // Invalidate old local cache so fixes and CMS sync take effect immediately
+      const keysToClear = ["settings", "skills", "services", "projects", "socials", "journey"];
       keysToClear.forEach((k) => localStorage.removeItem(`portfolio_${k}`));
       localStorage.setItem("portfolio_cache_version", CACHE_VERSION);
       return fallback;
@@ -45,10 +63,15 @@ const getCachedData = (key, fallback) => {
   return fallback;
 };
 
-// Sanitizers to prevent obsolete database documents from overwriting new CV data
+// Sanitizers to prevent obsolete database documents from overwriting new CV data or media docs
 const sanitizeSettings = (data) => {
   if (!data || typeof data !== "object") return data;
   const cleaned = { ...data };
+
+  // Media fields belong exclusively to settings/backgrounds and settings/gallery
+  for (const mediaKey of MEDIA_SETTING_KEYS) {
+    delete cleaned[mediaKey];
+  }
 
   // If roles is old generic string, upgrade to CV-aligned roles
   if (

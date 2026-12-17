@@ -2,6 +2,7 @@ import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { THEMES } from "../../constants/theme";
 import { useTheme } from "../../context/ThemeContext";
+import { DynamicIcon } from "./DynamicIcon";
 
 export const Footer = () => {
   const { socials } = usePortfolio();
@@ -57,7 +58,7 @@ export const Footer = () => {
                   rel="noopener noreferrer"
                   title={s.name}
                 >
-                  <i className={s.icon || "fas fa-link"}></i>
+                  <DynamicIcon name={s.icon || "fas fa-link"} className="w-4 h-4" />
                 </a>
               ))}
             </div>

@@ -1,7 +1,9 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { useTypewriter } from "../../hooks/useTypewriter";
+import { getSectionBgProps } from "../../constants/fallbackData";
 import { PixelNameBanner } from "../common/PixelNameBanner";
+import { DynamicIcon } from "../common/DynamicIcon";
 
 export const HeroSection = () => {
   const { settings, socials } = usePortfolio();
@@ -11,9 +13,10 @@ export const HeroSection = () => {
     : ["Python Backend Developer", "Backend Engineer", "AI Systems Integration", "Django & DRF Specialist"];
 
   const typedRole = useTypewriter(rolesList, 85, 45, 1700);
+  const sectionBg = getSectionBgProps(settings.bgHero);
 
   return (
-    <section id="home" className="section-card">
+    <section id="home" className={sectionBg.className} style={sectionBg.style}>
       <PixelNameBanner text={settings.name || "ABDUL RASHEED"} />
 
       <div className="hero-divider" />
@@ -63,7 +66,7 @@ export const HeroSection = () => {
               className="social-icon"
               title={s.name}
             >
-              <i className={s.icon || "fas fa-link"}></i>
+              <DynamicIcon name={s.icon || "fas fa-link"} className="w-4 h-4" />
             </a>
           ))}
         </div>

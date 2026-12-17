@@ -1,12 +1,14 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { useTheme } from "../../context/ThemeContext";
+import { getSectionBgProps } from "../../constants/fallbackData";
 
 const ACCENT_DOTS = ["var(--sq-1)", "var(--sq-2)", "var(--sq-3)", "var(--sq-4)"];
 
 export const SkillsSection = () => {
-  const { skills } = usePortfolio();
+  const { skills, settings } = usePortfolio();
   const { theme } = useTheme();
+  const sectionBg = getSectionBgProps(settings.bgSkills);
 
   const resolveIconColor = (color) => {
     if (!color) return "var(--sq-4)";
@@ -65,7 +67,7 @@ export const SkillsSection = () => {
   };
 
   return (
-    <section id="skills" className="section-card">
+    <section id="skills" className={sectionBg.className} style={sectionBg.style}>
       <div className="card-topbar">
         <div className="card-topbar-left">
           <span className="sq-badge" aria-hidden="true" />

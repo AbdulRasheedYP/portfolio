@@ -56,6 +56,20 @@ export const formatBgStyle = (url) => {
   return { backgroundImage: `url('${formatted}')` };
 };
 
+export const getSectionBgProps = (url) => {
+  if (!url || typeof url !== "string" || !url.trim() || url.trim() === "none") {
+    return { className: "section-card", style: undefined };
+  }
+  const formatted = formatBgUrl(url);
+  if (!formatted) {
+    return { className: "section-card", style: undefined };
+  }
+  return {
+    className: "section-card has-section-bg",
+    style: { "--section-bg-img": `url('${formatted}')` }
+  };
+};
+
 export const FALLBACK_SKILLS = [
   { id: "sk-python", name: "Python", icon: "fab fa-python", color: "#3776AB", order: 1 },
   { id: "sk-django", name: "Django", icon: "fas fa-server", color: "#10B981", order: 2 },

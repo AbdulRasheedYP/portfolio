@@ -2,6 +2,7 @@ import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import {
   formatBgUrl,
+  getSectionBgProps,
   FALLBACK_JOURNEY,
   DEFAULT_BROTOTYPE_SPRINTS
 } from "../../constants/fallbackData";
@@ -39,8 +40,10 @@ export const JourneySection = () => {
     ? DEFAULT_BROTOTYPE_SPRINTS
     : [];
 
+  const sectionBg = getSectionBgProps(settings.bgJourney);
+
   return (
-    <section id="journey" className="section-card">
+    <section id="journey" className={sectionBg.className} style={sectionBg.style}>
       <div className="card-topbar">
         <div className="card-topbar-left">
           <span className="sq-trio" aria-hidden="true">
@@ -129,10 +132,10 @@ export const JourneySection = () => {
         </article>
       </div>
 
-      {(settings.journeyBanner || "/img/sitting_working.jpeg") && (
+      {settings.journeyBanner && (
         <div className="journey-banner-frame">
           <img
-            src={formatBgUrl(settings.journeyBanner) || "/img/sitting_working.jpeg"}
+            src={formatBgUrl(settings.journeyBanner)}
             alt="Workspace & Coding Journey"
             loading="lazy"
             onError={(e) => {

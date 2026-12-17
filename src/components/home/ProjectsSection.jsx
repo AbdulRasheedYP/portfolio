@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { formatBgUrl } from "../../constants/fallbackData";
+import { formatBgUrl, getSectionBgProps } from "../../constants/fallbackData";
 
 export const ProjectsSection = () => {
-  const { projects } = usePortfolio();
+  const { projects, settings } = usePortfolio();
   const [filter, setFilter] = useState("all");
   const navigate = useNavigate();
+  const sectionBg = getSectionBgProps(settings.bgProjects);
 
   const filteredProjects = projects.filter((p) => {
     if (filter === "all") return true;
@@ -18,7 +19,7 @@ export const ProjectsSection = () => {
   });
 
   return (
-    <section id="projects" className="section-card">
+    <section id="projects" className={sectionBg.className} style={sectionBg.style}>
       <div className="card-topbar">
         <div className="card-topbar-left">
           <span className="sq-trio" aria-hidden="true">

@@ -10,11 +10,13 @@ import {
   Crop as CropIcon
 } from "lucide-react";
 import { uploadFileToStorage } from "../../firebase/services";
+import { formatBgUrl } from "../../constants/fallbackData";
 import { ImageCropModal } from "./ImageCropModal";
 
 export const ImageUploader = ({
   value,
   onChange,
+  onCommit,
   folder = "portfolio",
   label = "Image URL or Upload",
   accept = "image/*",
@@ -46,6 +48,9 @@ export const ImageUploader = ({
         setProgress(pct);
       });
       onChange(url);
+      if (onCommit) {
+        await onCommit(url);
+      }
     } catch (err) {
       console.error("Upload error:", err);
       const isAuthError =
@@ -101,7 +106,20 @@ export const ImageUploader = ({
 
   const handleApplyCrop = async (croppedBlob) => {
     const filename = pendingFile ? pendingFile.name : "cropped_banner.jpg";
+    setCropModalOpen(false);
     await doUpload(croppedBlob, filename);
+  };
+
+  const handleClearImage = async () => {
+    setError("");
+    onChange("");
+    if (onCommit) {
+      try {
+        await onCommit("");
+      } catch (err) {
+        setError(err.message || "Failed to clear image.");
+      }
+    }
   };
 
   const handleSkipCrop = async () => {
@@ -114,7 +132,7 @@ export const ImageUploader = ({
   const handleOpenCropOnExisting = () => {
     if (!value) return;
     setPendingFile(null);
-    setCropImageSrc(value);
+    setCropImageSrc(formatBgUrl(value) || value);
     setCropModalOpen(true);
   };
 
@@ -155,7 +173,7 @@ export const ImageUploader = ({
         {value && (
           <button
             type="button"
-            onClick={() => onChange("")}
+            onClick={handleClearImage}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold transition-colors shrink-0"
             title="Remove image / clear background"
           >
@@ -215,7 +233,8 @@ export const ImageUploader = ({
               </div>
             ) : (
               <img
-                src={value}
+                key={value}
+                src={formatBgUrl(value) || value}
                 alt="Preview"
                 className="w-12 h-12 object-cover rounded-lg bg-slate-900 shrink-0"
                 onError={(e) => {
@@ -252,7 +271,7 @@ export const ImageUploader = ({
             )}
             <button
               type="button"
-              onClick={() => onChange("")}
+              onClick={handleClearImage}
               className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
               title="Remove image"
             >

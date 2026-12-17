@@ -1,50 +1,20 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { FALLBACK_SERVICES } from "../../constants/fallbackData";
-
-const LEGACY_GENERIC_TITLES = new Set([
-  "business management systems",
-  "portfolio & brand websites",
-  "e-commerce platforms",
-  "full-stack web development",
-  "custom web apps & rest apis",
-  "devops & server deployment"
-]);
-
-const PREFERRED_ORDER = ["srv-backend", "srv-ai", "srv-database", "srv-cloud"];
+import { getSectionBgProps } from "../../constants/fallbackData";
+import { DynamicIcon } from "../common/DynamicIcon";
 
 export const ServicesSection = () => {
-  const { services } = usePortfolio();
+  const { services, settings } = usePortfolio();
+  const sectionBg = getSectionBgProps(settings.bgServices);
 
-  const filtered = (Array.isArray(services) ? services : [])
-    .filter((s) => !LEGACY_GENERIC_TITLES.has(String(s.title || "").trim().toLowerCase()))
-    .sort((a, b) => {
-      const ia = PREFERRED_ORDER.indexOf(a.id);
-      const ib = PREFERRED_ORDER.indexOf(b.id);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-
-  const displayServices = (filtered.length >= 4 ? filtered : FALLBACK_SERVICES).slice(0, 4);
-
-  const formatIcon = (icon) => {
-    if (!icon) return "fas fa-code";
-    if (icon.startsWith("fa")) return icon;
-    const map = {
-      Server: "fas fa-server",
-      Globe: "fas fa-globe",
-      Database: "fas fa-database",
-      Cpu: "fas fa-microchip",
-      Code: "fas fa-code",
-      Code2: "fas fa-code",
-      Layout: "fas fa-columns",
-      Brain: "fas fa-brain",
-      Sparkles: "fas fa-brain"
-    };
-    return map[icon] || "fas fa-code";
-  };
+  const displayServices = (Array.isArray(services) ? [...services] : []).sort((a, b) => {
+    const oa = a.order !== undefined && a.order !== null ? Number(a.order) : 999;
+    const ob = b.order !== undefined && b.order !== null ? Number(b.order) : 999;
+    return oa - ob;
+  });
 
   return (
-    <section id="services" className="section-card">
+    <section id="services" className={sectionBg.className} style={sectionBg.style}>
       <div className="card-topbar">
         <div className="card-topbar-left">
           <span className="sq-badge" aria-hidden="true" />
@@ -55,11 +25,11 @@ export const ServicesSection = () => {
       </div>
 
       <div className="services-grid">
-        {displayServices.map((service) => (
-          <div key={service.id} className="service-card">
+        {displayServices.map((service, idx) => (
+          <div key={service.id || idx} className="service-card">
             <div className="service-card-head">
               <div className="service-icon">
-                <i className={formatIcon(service.icon)}></i>
+                <DynamicIcon name={service.icon || "fas fa-code"} className="w-5 h-5" />
               </div>
               <span className="sq-trio" aria-hidden="true">
                 <span></span>

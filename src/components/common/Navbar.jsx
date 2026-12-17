@@ -68,7 +68,7 @@ export const Navbar = () => {
   return (
     <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${isMobileActive ? "menu-active" : ""}`}>
       <div className="container">
-        <a href="#home" onClick={(e) => handleLinkClick(e, "#home")} className="logo">
+        <a href={isHomePage ? "#home" : "/#home"} onClick={(e) => handleLinkClick(e, "#home")} className="logo">
           <span className="sq-trio" aria-hidden="true">
             <span></span>
             <span></span>
@@ -108,7 +108,7 @@ export const Navbar = () => {
           {navItems.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={isHomePage ? `#${item.id}` : `/#${item.id}`}
                 onClick={(e) => handleLinkClick(e, `#${item.id}`)}
                 className={`nav-link ${isHomePage && activeSection === item.id ? "active" : ""}`}
               >
@@ -130,7 +130,7 @@ export const Navbar = () => {
           </li>
           <li>
             <a
-              href="#contact"
+              href={isHomePage ? "#contact" : "/#contact"}
               onClick={(e) => handleLinkClick(e, "#contact")}
               className="nav-link btn-primary"
             >

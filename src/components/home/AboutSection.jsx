@@ -1,8 +1,10 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { getSectionBgProps } from "../../constants/fallbackData";
 
 export const AboutSection = () => {
   const { settings } = usePortfolio();
+  const sectionBg = getSectionBgProps(settings.bgAbout);
 
   const stats = [
     { label: "Education", value: "B.Com Graduate", icon: "fas fa-graduation-cap", bar: "var(--sq-2)" },
@@ -10,7 +12,7 @@ export const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="section-card">
+    <section id="about" className={sectionBg.className} style={sectionBg.style}>
       <div className="card-topbar">
         <div className="card-topbar-left">
           <span className="sq-trio" aria-hidden="true">

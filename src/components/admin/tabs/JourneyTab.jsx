@@ -25,7 +25,8 @@ import {
 } from "../../../firebase/services";
 import {
   FALLBACK_JOURNEY,
-  DEFAULT_BROTOTYPE_SPRINTS
+  DEFAULT_BROTOTYPE_SPRINTS,
+  formatBgUrl
 } from "../../../constants/fallbackData";
 
 export const JourneyTab = () => {
@@ -832,6 +833,10 @@ export const JourneyTab = () => {
               label="Banner Image (Upload file or enter URL)"
               value={bannerUrl}
               onChange={(url) => setBannerUrl(url)}
+              onCommit={async (url) => {
+                await updateMediaSettings({ backgrounds: { journeyBanner: url.trim() } });
+                toast.success(url ? "Journey banner saved!" : "Journey banner cleared!");
+              }}
               folder="backgrounds"
               aspectRatio={1140 / 300}
             />
@@ -844,7 +849,7 @@ export const JourneyTab = () => {
                 </label>
                 <div className="relative w-full h-44 rounded-xl overflow-hidden border border-white/10 bg-black/40">
                   <img
-                    src={bannerUrl}
+                    src={formatBgUrl(bannerUrl) || bannerUrl}
                     alt="Banner preview"
                     className="w-full h-full object-cover object-center"
                     onError={(e) => {

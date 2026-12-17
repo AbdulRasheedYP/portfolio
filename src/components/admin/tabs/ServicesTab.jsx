@@ -118,28 +118,38 @@ export const ServicesTab = () => {
     }
   };
 
+  const duplicateServices = (() => {
+    const seen = new Set();
+    const dups = [];
+    for (const s of services) {
+      const key = String(s.title || "").trim().toLowerCase();
+      if (!key) continue;
+      if (seen.has(key)) dups.push(s);
+      else seen.add(key);
+    }
+    return dups;
+  })();
+
   const handleCleanLegacyServices = async () => {
-    if (!window.confirm("Remove older non-CV duplicate services and keep modern CV services?")) return;
+    if (duplicateServices.length === 0) {
+      toast.success("No duplicate services found!");
+      return;
+    }
+    if (!window.confirm(`Remove ${duplicateServices.length} duplicate service(s)?`)) return;
     setCleaningDuplicates(true);
     try {
-      // Find non-CV services (those whose ID does not start with srv-)
-      const toDelete = services.filter((s) => !(s.id || "").startsWith("srv-"));
-      if (toDelete.length === 0) {
-        toast.success("All services are already modern CV services!");
-        return;
-      }
-
-      for (const item of toDelete) {
+      for (const item of duplicateServices) {
         const tid = item.firestoreId || item.id;
         await deleteServiceDoc(tid);
       }
 
-      const kept = services.filter((s) => (s.id || "").startsWith("srv-"));
+      const dupIds = new Set(duplicateServices.map((d) => d.firestoreId || d.id));
+      const kept = services.filter((s) => !dupIds.has(s.firestoreId || s.id));
       if (setServices) {
         setServices(kept);
         if (setCachedData) setCachedData("services", kept);
       }
-      toast.success(`Removed ${toDelete.length} legacy service(s)!`);
+      toast.success(`Removed ${duplicateServices.length} duplicate service(s)!`);
     } catch (err) {
       console.error("Clean services error:", err);
       toast.error("Failed to clean services: " + err.message);
@@ -295,20 +305,20 @@ export const ServicesTab = () => {
               <h3 className="text-base font-bold text-white">
                 Current Services ({services.length})
               </h3>
-              {services.some((s) => !(s.id || "").startsWith("srv-")) && (
+              {duplicateServices.length > 0 && (
                 <button
                   type="button"
                   onClick={handleCleanLegacyServices}
                   disabled={cleaningDuplicates}
                   className="px-2.5 py-1 rounded-lg text-xs font-semibold text-primary bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-all flex items-center gap-1.5"
-                  title="Remove legacy services and keep 4 modern CV services"
+                  title="Remove duplicate services with the same title"
                 >
                   {cleaningDuplicates ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
                   ) : (
                     <RefreshCw className="w-3 h-3" />
                   )}
-                  <span>Clean Legacy Services</span>
+                  <span>Clean Duplicates ({duplicateServices.length})</span>
                 </button>
               )}
             </div>

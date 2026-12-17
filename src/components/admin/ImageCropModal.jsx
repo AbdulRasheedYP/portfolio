@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import Cropper from "react-easy-crop";
 import {
   X,
@@ -120,7 +120,7 @@ export const ImageCropModal = ({
   onClose,
   onApplyCrop,
   onSkipCrop,
-  initialAspect = 1140 / 300,
+  initialAspect = undefined,
   title = "Crop & Frame Image"
 }) => {
   const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -130,6 +130,18 @@ export const ImageCropModal = ({
   const [selectedAspect, setSelectedAspect] = useState(initialAspect);
   const [isProcessing, setIsProcessing] = useState(false);
   const [cropError, setCropError] = useState("");
+
+  useEffect(() => {
+    if (isOpen) {
+      setCrop({ x: 0, y: 0 });
+      setZoom(1);
+      setRotation(0);
+      setCroppedAreaPixels(null);
+      setSelectedAspect(initialAspect);
+      setCropError("");
+      setIsProcessing(false);
+    }
+  }, [isOpen, imageSrc, initialAspect]);
 
   const onCropCompleteCallback = useCallback((croppedArea, croppedAreaPixels) => {
     setCroppedAreaPixels(croppedAreaPixels);

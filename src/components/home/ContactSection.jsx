@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { saveMessageDoc } from "../../firebase/services";
+import { getSectionBgProps } from "../../constants/fallbackData";
 
 export const ContactSection = () => {
   const { settings } = usePortfolio();
+  const sectionBg = getSectionBgProps(settings.bgContact);
 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [honeypot, setHoneypot] = useState("");
@@ -110,7 +112,7 @@ export const ContactSection = () => {
 
   return (
     <>
-      <section id="contact" className="section-card">
+      <section id="contact" className={sectionBg.className} style={sectionBg.style}>
         <div className="card-topbar">
           <div className="card-topbar-left">
             <span className="sq-badge" aria-hidden="true" />

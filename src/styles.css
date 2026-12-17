@@ -150,6 +150,10 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
+.bg-dark-bg .glass-panel {
+  background: rgba(12, 18, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
 
 /* ============================================================
    2. LAYOUT & CARD SYSTEM
@@ -173,6 +177,37 @@ button {
   border-radius: var(--radius-card);
   padding: 28px 32px;
   position: relative;
+}
+
+.section-card.has-section-bg {
+  overflow: hidden;
+  isolation: isolate;
+}
+.section-card.has-section-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--section-bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.24;
+  z-index: -2;
+  pointer-events: none;
+}
+.section-card.has-section-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.86));
+  z-index: -1;
+  pointer-events: none;
+}
+[data-theme="dark"] .section-card.has-section-bg::before {
+  opacity: 0.28;
+}
+[data-theme="dark"] .section-card.has-section-bg::after {
+  background: linear-gradient(180deg, rgba(11, 12, 15, 0.7), rgba(11, 12, 15, 0.86));
 }
 
 .card-topbar {

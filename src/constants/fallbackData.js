@@ -3,11 +3,11 @@ export const FALLBACK_SETTINGS = {
   name: "Abdul Rasheed YP",
   roles: "Full-Stack Developer, Backend & AI Applications, Python & FastAPI / Django, React & Modern Web, PostgreSQL & Cloud",
   heroDesc: "Full-Stack Developer specializing in Backend & AI Applications, scalable REST APIs, and modern React interfaces. Experienced in Python, Django, FastAPI, PostgreSQL, LLM/RAG workflows, and AWS deployment.",
-  about: `Full-Stack Developer specializing in Backend & AI Applications with hands-on experience building scalable web applications, REST APIs, and intelligent systems using Python, Django, Django REST Framework, FastAPI, PostgreSQL, and React.
+  about: `Full-Stack Developer with hands-on experience building web applications, REST APIs, and AI-powered solutions using Python, Django, Django REST Framework, FastAPI, PostgreSQL, and React.
 
-Alongside core backend architecture and database design, I build responsive frontend interfaces and LLM-powered workflows—including RAG pipelines, structured function calling, and multi-step agent systems.
+Skilled in backend architecture, database design, and responsive frontend UIs, alongside integrating LLMs through RAG pipelines, function calling, and external tools.
 
-My technical foundation also includes secure JWT/OAuth authentication, relational data modeling, modern React/Tailwind UIs, and production deployment using AWS EC2, Gunicorn, and Nginx.`,
+Focused on building reliable, maintainable software combining strong full-stack engineering with practical AI capabilities.`,
   phone: "+91 9778106863",
   email: "abdulrasheed5140@gmail.com",
   location: "Kerala, India",

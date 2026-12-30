@@ -12,7 +12,7 @@ import {
 
 const PortfolioContext = createContext(null);
 
-const CACHE_VERSION = "cv_sync_v4";
+const CACHE_VERSION = "cv_sync_v5";
 const MEDIA_SETTING_KEYS = [
   "bgHero",
   "bgAbout",
@@ -97,7 +97,8 @@ const sanitizeSettings = (data) => {
     !cleaned.about ||
     cleaned.about.includes("I'm a commerce graduate transitioning into software development") ||
     cleaned.about.includes("My goal is to become a job-ready full-stack developer") ||
-    cleaned.about.trim().startsWith("Python Backend Developer")
+    cleaned.about.trim().startsWith("Python Backend Developer") ||
+    cleaned.about.includes("Full-Stack Developer specializing in Backend & AI Applications with hands-on experience")
   ) {
     cleaned.about = FALLBACK_SETTINGS.about;
   }

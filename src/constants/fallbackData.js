@@ -1,13 +1,13 @@
 export const FALLBACK_SETTINGS = {
   subtitle: "Hello, I'm",
   name: "Abdul Rasheed YP",
-  roles: "Python Backend Developer, Backend Engineering, AI Systems Integration, Django & DRF Specialist, Cloud & PostgreSQL",
-  heroDesc: "Python Backend Developer specializing in API-driven applications, relational database architecture, and LLM-powered multi-step agent workflows. Experienced in Django, DRF, PostgreSQL, and AWS EC2 deployment.",
-  about: `Python Backend Developer with hands-on project experience building API-driven applications using Python, Django, Django REST Framework, and PostgreSQL.
+  roles: "Full-Stack Developer, Backend & AI Applications, Python & FastAPI / Django, React & Modern Web, PostgreSQL & Cloud",
+  heroDesc: "Full-Stack Developer specializing in Backend & AI Applications, scalable REST APIs, and modern React interfaces. Experienced in Python, Django, FastAPI, PostgreSQL, LLM/RAG workflows, and AWS deployment.",
+  about: `Full-Stack Developer specializing in Backend & AI Applications with hands-on experience building scalable web applications, REST APIs, and intelligent systems using Python, Django, Django REST Framework, FastAPI, PostgreSQL, and React.
 
-Alongside backend development, I focus on LLM-powered application engineering, including LLM API integration, function calling, and multi-step agent workflows that connect language models with application logic and tools.
+Alongside core backend architecture and database design, I build responsive frontend interfaces and LLM-powered workflows—including RAG pipelines, structured function calling, and multi-step agent systems.
 
-My technical foundation also includes secure authentication, relational data design, frontend integration, and production deployment using AWS EC2, Gunicorn, and Nginx.`,
+My technical foundation also includes secure JWT/OAuth authentication, relational data modeling, modern React/Tailwind UIs, and production deployment using AWS EC2, Gunicorn, and Nginx.`,
   phone: "+91 9778106863",
   email: "abdulrasheed5140@gmail.com",
   location: "Kerala, India",

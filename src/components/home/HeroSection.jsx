@@ -1,7 +1,7 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { useTypewriter } from "../../hooks/useTypewriter";
-import { getSectionBgProps } from "../../constants/fallbackData";
+import { FALLBACK_SETTINGS, getSectionBgProps } from "../../constants/fallbackData";
 import { PixelNameBanner } from "../common/PixelNameBanner";
 import { DynamicIcon } from "../common/DynamicIcon";
 
@@ -10,7 +10,7 @@ export const HeroSection = () => {
 
   const rolesList = settings.roles
     ? settings.roles.split(",").map((r) => r.trim()).filter(Boolean)
-    : ["Python Backend Developer", "Backend Engineer", "AI Systems Integration", "Django & DRF Specialist"];
+    : FALLBACK_SETTINGS.roles.split(",").map((r) => r.trim()).filter(Boolean);
 
   const typedRole = useTypewriter(rolesList, 85, 45, 1700);
   const sectionBg = getSectionBgProps(settings.bgHero);
@@ -33,16 +33,15 @@ export const HeroSection = () => {
       </h1>
 
       <h2 className="hero-role-heading">
-        <span id="typed-text">{typedRole || "Python Backend Developer"}</span>
+        <span id="typed-text">{typedRole || "Full-Stack Developer"}</span>
         <span className="cursor-sq" aria-hidden="true" />
         <span id="dyn-roles" style={{ display: "none" }}>
-          {settings.roles || "Python Backend Developer"}
+          {settings.roles || FALLBACK_SETTINGS.roles}
         </span>
       </h2>
 
       <p id="dyn-hero-desc" className="hero-desc">
-        {settings.heroDesc ||
-          "Python Backend Developer specializing in API-driven applications, relational database architecture, and LLM-powered multi-step agent workflows. Experienced in Django, DRF, PostgreSQL, and AWS EC2 deployment."}
+        {settings.heroDesc || FALLBACK_SETTINGS.heroDesc}
       </p>
 
       <div className="hero-actions-row">

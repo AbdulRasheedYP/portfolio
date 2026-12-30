@@ -1,6 +1,6 @@
 import React from "react";
 import { usePortfolio } from "../../context/PortfolioContext";
-import { getSectionBgProps } from "../../constants/fallbackData";
+import { FALLBACK_SETTINGS, getSectionBgProps } from "../../constants/fallbackData";
 
 export const AboutSection = () => {
   const { settings } = usePortfolio();
@@ -42,17 +42,12 @@ export const AboutSection = () => {
             </div>
             <div className="about-heading-meta">
               <h3>{settings.name || "Abdul Rasheed YP"}</h3>
-              <span>Python Backend Developer</span>
+              <span>Full-Stack Developer | Backend &amp; AI Applications</span>
             </div>
           </div>
 
           <div id="dyn-about" className="about-bio">
-            {settings.about ||
-              `Python Backend Developer with hands-on project experience building API-driven applications using Python, Django, Django REST Framework, and PostgreSQL.
-
-Alongside backend development, I focus on LLM-powered application engineering, including LLM API integration, function calling, and multi-step agent workflows that connect language models with application logic and tools.
-
-My technical foundation also includes secure authentication, relational data design, frontend integration, and production deployment using AWS EC2, Gunicorn, and Nginx.`}
+            {settings.about || FALLBACK_SETTINGS.about}
           </div>
 
           <div className="about-buttons">

@@ -116,7 +116,7 @@ export const DashboardPage = () => {
                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                   <span>Sync Cloud Database to Updated CV</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/20 text-primary font-semibold">
-                    Python Backend & AI
+                    Full-Stack | Backend &amp; AI
                   </span>
                 </h4>
                 <p className="text-xs text-slate-400 mt-0.5">

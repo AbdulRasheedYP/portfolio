@@ -91,7 +91,7 @@ export const HomeTab = () => {
             type="text"
             value={formData.roles}
             onChange={(e) => setFormData({ ...formData, roles: e.target.value })}
-            placeholder="Python Full-Stack Developer, Django Specialist, Backend Engineer"
+            placeholder="Full-Stack Developer, Backend & AI Applications, Python & FastAPI, React"
             className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-primary"
           />
           <p className="text-xs text-slate-500 mt-1">

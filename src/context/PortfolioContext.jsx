@@ -12,7 +12,7 @@ import {
 
 const PortfolioContext = createContext(null);
 
-const CACHE_VERSION = "cv_sync_v3";
+const CACHE_VERSION = "cv_sync_v4";
 const MEDIA_SETTING_KEYS = [
   "bgHero",
   "bgAbout",
@@ -73,28 +73,31 @@ const sanitizeSettings = (data) => {
     delete cleaned[mediaKey];
   }
 
-  // If roles is old generic string, upgrade to CV-aligned roles
+  // If roles is old generic or previous Backend-only string, upgrade to updated roles
   if (
     !cleaned.roles ||
     cleaned.roles.trim() === "Python Full-Stack Developer, Django Developer, Backend Specialist, Web Developer" ||
-    cleaned.roles.trim() === "Python Full-Stack Developer"
+    cleaned.roles.trim() === "Python Full-Stack Developer" ||
+    cleaned.roles.includes("Python Backend Developer")
   ) {
     cleaned.roles = FALLBACK_SETTINGS.roles;
   }
 
-  // If heroDesc is old generic string, upgrade to CV-aligned heroDesc
+  // If heroDesc is old generic or previous Backend-only string, upgrade to updated heroDesc
   if (
     !cleaned.heroDesc ||
-    cleaned.heroDesc.includes("Passionate about Python, backend architecture, and continuous learning")
+    cleaned.heroDesc.includes("Passionate about Python, backend architecture, and continuous learning") ||
+    cleaned.heroDesc.trim().startsWith("Python Backend Developer")
   ) {
     cleaned.heroDesc = FALLBACK_SETTINGS.heroDesc;
   }
 
-  // If about is old student transition bio, upgrade to CV-aligned bio
+  // If about is old student transition or previous Backend-only bio, upgrade to updated bio
   if (
     !cleaned.about ||
     cleaned.about.includes("I'm a commerce graduate transitioning into software development") ||
-    cleaned.about.includes("My goal is to become a job-ready full-stack developer")
+    cleaned.about.includes("My goal is to become a job-ready full-stack developer") ||
+    cleaned.about.trim().startsWith("Python Backend Developer")
   ) {
     cleaned.about = FALLBACK_SETTINGS.about;
   }
